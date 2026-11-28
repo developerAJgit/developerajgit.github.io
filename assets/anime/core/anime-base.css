@@ -1,0 +1,176 @@
+/* =====================================================================
+   ANIME UI KIT · base + shared anime utilities                 ベース
+   Requires anime-tokens.css first. Every class is prefixed "a-" so it
+   will not collide with site/assets/styles.css.
+   ===================================================================== */
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--bg); color: var(--ink);
+  font: 400 var(--fs-md)/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--dur-3) var(--ease), color var(--dur-3) var(--ease);
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.12; font-family: var(--display); font-weight: 700; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[lang="ja"] { font-family: var(--jp); }
+
+/* ---------- Layout helpers ---------- */
+.a-wrap { width: min(1140px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.a-wrap--wide { width: min(1320px, 100% - 2 * var(--gutter)); }
+.a-section { padding-block: var(--section-pad); position: relative; }
+.a-stack { display: grid; gap: var(--sp-4); }
+.a-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+
+/* ---------- Accessibility ---------- */
+.a-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.a-skip {
+  position: absolute; left: -999px; top: 8px; z-index: var(--z-toast);
+  background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: var(--radius-sm);
+}
+.a-skip:focus { left: 16px; }
+
+/* ---------- Type ---------- */
+.a-kicker {
+  display: inline-flex; align-items: center; gap: .65em;
+  font: 600 var(--fs-xs)/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+.a-kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+.a-kicker [lang="ja"] { font-family: var(--jp); font-weight: 700; letter-spacing: .12em; } /* Dela Gothic blurs at small sizes */
+.a-h1 { font-size: var(--fs-3xl); letter-spacing: -.01em; }
+.a-h2 { font-size: var(--fs-2xl); }
+.a-h3 { font-size: var(--fs-xl); }
+.a-lead { font-size: var(--fs-lg); color: var(--ink-2); max-width: 62ch; }
+.a-muted { color: var(--muted); }
+.a-grad-text {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+/* Ruby (furigana) helper: <ruby>開発者<rt>かいはつしゃ</rt></ruby> */
+.a-ruby rt { font: 500 .45em/1 var(--jp); color: var(--accent-text); letter-spacing: .08em; }
+
+/* ---------- Manga panel (thick ink border + hard cel shadow) ---------- */
+.a-panel {
+  position: relative; isolation: isolate;
+  background: var(--surface-solid);
+  border: var(--stroke-w) solid var(--stroke);
+  border-radius: 4px;
+  box-shadow: var(--cel-offset) var(--cel-offset) 0 var(--cel);
+}
+.a-panel--soft { border-radius: var(--radius); }
+
+/* ---------- Glass card (matches the existing site's glass UI) ---------- */
+.a-glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Screentone / halftone overlay (トーン) ---------- */
+.a-halftone { position: relative; isolation: isolate; }
+.a-halftone::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background-image: radial-gradient(var(--tone) 1.3px, transparent 1.7px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 62%);
+  mask-image: linear-gradient(135deg, #000 0%, transparent 62%);
+}
+
+/* ---------- Focus / speed lines (集中線) ---------- */
+.a-speedlines { position: relative; isolation: isolate; overflow: hidden; }
+.a-speedlines::before {
+  content: ""; position: absolute; inset: -50%; z-index: -1; pointer-events: none;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, var(--speed) 0deg .9deg, transparent .9deg 7deg),
+    repeating-conic-gradient(from 3deg at 50% 50%, var(--speed) 0deg .5deg, transparent .5deg 11deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0 20%, #000 58%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0 20%, #000 58%);
+}
+
+/* ---------- SFX lettering (擬音 / 描き文字) ---------- */
+.a-sfx {
+  font-family: var(--impact); font-weight: 400; line-height: 1; letter-spacing: .02em;
+  color: var(--sfx);
+  -webkit-text-stroke: 2px var(--stroke);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--cel);
+}
+
+/* ---------- Hanko stamp (判子) ---------- */
+.a-stamp {
+  display: inline-grid; place-items: center;
+  padding: .3em .45em; border: 3px solid var(--accent); border-radius: 6px;
+  color: var(--accent); font: 400 1.1em/1 var(--brush);
+  transform: rotate(-8deg); letter-spacing: .05em;
+}
+
+/* ---------- Chips / tags ---------- */
+.a-chip {
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .32em .75em; border: 1.5px solid var(--line); border-radius: var(--radius-pill);
+  font: 500 var(--fs-xs)/1.2 var(--mono); color: var(--ink-2); background: var(--surface);
+}
+
+/* ---------- Base button (cel-shaded, press-down) ---------- */
+.a-btn {
+  --btn-bg: var(--accent); --btn-fg: var(--accent-ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 44px; padding: .72em 1.35em;
+  border: var(--stroke-w) solid var(--stroke); border-radius: 10px;
+  background: var(--btn-bg); color: var(--btn-fg);
+  font: 700 var(--fs-sm)/1 var(--display); letter-spacing: .07em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; user-select: none;
+  box-shadow: 4px 4px 0 var(--cel);
+  transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), background-color var(--dur-2) var(--ease);
+}
+.a-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--cel); }
+.a-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--cel); }
+.a-btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); }
+.a-btn--ink { --btn-bg: var(--ink); --btn-fg: var(--bg); }
+.a-btn[disabled], .a-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* ---------- Scroll reveal primitives (driven by anime-core.js) ----------
+   Content is only hidden once JS has added .a-js to <html>, so nothing is
+   lost if scripts fail. Variants: up (default) · ink · panel · zoom · blur.
+   Stagger: put data-reveal-group on a parent (sets --i on children).      */
+.a-js [data-reveal] {
+  transition:
+    opacity .7s var(--ease-out), transform .8s var(--ease-out),
+    clip-path .9s var(--ease-out), filter .7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.a-js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); }
+.a-js [data-reveal="ink"]:not(.is-in) { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); }
+.a-js [data-reveal="panel"]:not(.is-in) { transform: translateX(-48px) skewX(-8deg); }
+.a-js [data-reveal="zoom"]:not(.is-in) { transform: scale(.82); }
+.a-js [data-reveal="blur"]:not(.is-in) { transform: none; filter: blur(12px); }
+.a-js [data-reveal].is-in { clip-path: inset(0 0 0 0); }
+
+/* ---------- Reduced motion: OS setting OR the kit's motion toggle ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+  }
+}
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+}

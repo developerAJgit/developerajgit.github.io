@@ -1,0 +1,257 @@
+/* =====================================================================
+   ANIME UI KIT · 01 Preloader Eyecatch · アイキャッチ
+   Prefix .ec-  ·  hooks [data-ec], [data-ec-*]
+   Needs core/anime-tokens.css + core/anime-base.css.
+
+   Safety: the overlay carries the `hidden` attribute in the markup and
+   only script.js removes it, so nothing is covered if JS fails. Once
+   shown, a CSS failsafe hides it after 2.6s even if the script dies.
+   ===================================================================== */
+
+.ec {
+  --ec-s: 1vmin;                                             /* size unit: viewport for the overlay, container for the poster */
+  --ec-tint: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  --ec-pad: clamp(16px, 4vmin, 40px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--sans);
+}
+.ec[hidden] { display: none !important; }
+
+.ec--overlay {
+  position: fixed; inset: 0;
+  z-index: 900;                                              /* above nav (100), modal (300) and toast (400) */
+  cursor: pointer;
+  background: transparent;
+  animation: ec-failsafe 1ms linear 2.6s forwards;
+}
+@keyframes ec-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+/* ---------- Two diagonal manga panels (clip-path) ---------- */
+.ec-panel {
+  position: absolute; inset: 0;
+  transition: transform .46s var(--ease-in-out) .06s;
+  will-change: transform;
+}
+.ec-panel--a {
+  clip-path: polygon(0 0, 100% 0, 100% 41%, 0 65%);
+  background:
+    radial-gradient(var(--tone) 1.4px, transparent 1.9px) 0 0 / 10px 10px,
+    var(--bg);
+}
+.ec-panel--a::before {                                       /* calm the dots towards the seam */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(160deg, transparent 0 22%, var(--bg) 58%);
+}
+.ec-panel--b {
+  clip-path: polygon(0 63%, 100% 39%, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(-14deg, transparent 0 13px, var(--speed) 13px 15px),
+    var(--ec-tint);
+}
+
+/* Ink-outlined accent seam along the cut */
+.ec-seam {
+  position: absolute; inset: 0; z-index: 1;
+  background: var(--stroke);
+  clip-path: polygon(0 62.2%, 100% 38.2%, 100% 41.8%, 0 65.8%);
+  transition: transform .3s var(--ease-in), opacity .3s var(--ease);
+  animation: ec-seam .36s var(--ease-out) both;
+}
+.ec-seam::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--accent);
+  clip-path: polygon(0 62.9%, 100% 38.9%, 100% 41.1%, 0 65.1%);
+}
+@keyframes ec-seam { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Focus lines (集中線) behind the title */
+.ec-lines {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  width: 190vmax; aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(var(--glow), .2) 0deg .55deg, transparent .9deg 5.2deg),
+    repeating-conic-gradient(from 2.3deg, var(--speed) 0deg .4deg, transparent .7deg 8.6deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 15%, #000 34%, #000 62%, transparent 92%);
+          mask-image: radial-gradient(closest-side, transparent 15%, #000 34%, #000 62%, transparent 92%);
+  transition: opacity .25s var(--ease);
+  animation: ec-lines .72s steps(3) infinite;
+}
+@keyframes ec-lines { to { transform: rotate(7deg) scale(1.04); } }
+
+/* ---------- Title block ---------- */
+.ec-core {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-content: center; justify-items: center;
+  gap: clamp(12px, calc(var(--ec-s) * 2.4), 28px);
+  padding: 72px 16px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity .22s var(--ease), transform .3s var(--ease-in);
+}
+.ec-title {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: clamp(14px, calc(var(--ec-s) * 3.4), 40px);
+}
+
+/* Hanko (判子) "AG" */
+.ec-hanko {
+  --h: clamp(68px, calc(var(--ec-s) * 15), 148px);
+  display: grid; place-items: center;
+  width: var(--h); aspect-ratio: 1;
+  border: max(3px, calc(var(--h) * .05)) solid var(--accent);
+  border-radius: 14%;
+  background: var(--surface-solid);
+  color: var(--accent);
+  box-shadow:
+    inset 0 0 0 max(3px, calc(var(--h) * .035)) var(--surface-solid),
+    inset 0 0 0 max(4.5px, calc(var(--h) * .055)) var(--accent),
+    5px 5px 0 var(--cel);
+  font: 400 calc(var(--h) * .48)/1 var(--brush);
+  letter-spacing: -.03em;
+  rotate: -7deg;
+  animation: ec-stamp .42s var(--ease-back) .08s both;
+}
+@keyframes ec-stamp {
+  from { opacity: 0; transform: scale(1.9); }
+  55% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+.ec-name { display: grid; justify-items: start; gap: clamp(8px, calc(var(--ec-s) * 1.4), 16px); }
+.ec-kana {
+  margin: 0;
+  font: 400 clamp(2.2rem, calc(var(--ec-s) * 10.5), 7.25rem)/1 var(--impact);
+  letter-spacing: .03em;
+  color: var(--sfx);
+  -webkit-text-stroke: max(2px, .05em) var(--stroke);
+  paint-order: stroke fill;
+  text-shadow: .06em .06em 0 var(--cel);
+  animation: ec-wipe .4s var(--ease-out) .16s both;
+}
+@keyframes ec-wipe {
+  from { clip-path: inset(-30% 100% -30% -30%); }
+  to { clip-path: inset(-30% -30% -30% -30%); }
+}
+
+.ec-ep {
+  display: inline-flex; align-items: center; gap: .75em;
+  padding: .55em 1.1em .55em 1.3em;
+  background: var(--ink); color: var(--bg);
+  font: 700 clamp(.78rem, calc(var(--ec-s) * 1.9), 1.25rem)/1 var(--display);
+  letter-spacing: .38em; text-transform: uppercase;
+  transform: skewX(-12deg);
+  box-shadow: 4px 4px 0 var(--accent);
+  animation: ec-slide .38s var(--ease-out) .26s both;
+}
+.ec-ep > * { display: inline-block; transform: skewX(12deg); }
+.ec-ep b { color: var(--accent-3); font-weight: 700; letter-spacing: .12em; }
+[data-theme="manga"] .ec-ep b, [data-theme="sakura"] .ec-ep b { color: var(--aura-1); }
+@keyframes ec-slide {
+  from { opacity: 0; transform: translateX(-40px) skewX(-12deg); }
+  to { opacity: 1; transform: skewX(-12deg); }
+}
+
+.ec-sub {
+  font: 500 var(--fs-xs)/1.5 var(--mono);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--ink-2);
+  animation: ec-fade .3s var(--ease) .36s both;
+}
+@keyframes ec-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Corner HUD: label, counter, skip ---------- */
+.ec-hud {
+  position: absolute; z-index: 3;
+  display: flex; align-items: center; gap: .8em;
+  font: 500 var(--fs-xs)/1.2 var(--mono);
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink-2);
+  transition: opacity .2s var(--ease);
+}
+.ec-hud--tl { top: var(--ec-pad); left: var(--ec-pad); }
+.ec-hud--bl { bottom: var(--ec-pad); left: var(--ec-pad); align-items: flex-end; }
+.ec-hud--br { bottom: var(--ec-pad); right: var(--ec-pad); }
+.ec-hud__jp { font: 700 1.05em/1 var(--jp); letter-spacing: .12em; color: var(--accent-text); }
+.ec-hud__rule { width: 28px; height: 2px; background: currentColor; }
+
+.ec-load { display: grid; gap: 8px; }
+.ec-load__row { display: flex; align-items: baseline; gap: .55em; }
+.ec-count {
+  font: 700 clamp(1.7rem, calc(var(--ec-s) * 5), 3rem)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+  color: var(--ink);
+}
+.ec-meter {
+  width: clamp(96px, calc(var(--ec-s) * 18), 180px); height: 4px;
+  background: var(--line); border-radius: 2px; overflow: hidden;
+}
+.ec-bar {
+  display: block; height: 100%;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+
+.ec-skip {
+  display: inline-flex; align-items: center; gap: .6em;
+  min-height: 44px; padding: .55em 1em;
+  border: 2px solid var(--stroke); border-radius: 10px;
+  background: var(--surface-solid); color: var(--ink);
+  font: 700 var(--fs-xs)/1 var(--display); letter-spacing: .14em; text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--cel);
+  cursor: pointer;
+  transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+}
+.ec-skip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--cel); }
+.ec-skip:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--cel); }
+.ec-skip kbd {
+  font: 500 .9em/1 var(--mono); letter-spacing: .04em;
+  padding: .25em .45em; border: 1px solid var(--line); border-radius: 4px; color: var(--muted);
+}
+@media (hover: none) { .ec-skip kbd { display: none; } }
+
+/* ---------- Exit: title punches out, panels split along the diagonal ---------- */
+.ec.is-out { pointer-events: none; cursor: default; }
+.ec.is-out .ec-core { opacity: 0; transform: scale(1.12); }
+.ec.is-out .ec-hud, .ec.is-out .ec-lines { opacity: 0; }
+.ec.is-out .ec-seam { opacity: 0; transform: scaleX(1.4); }
+.ec.is-out .ec-panel--a { transform: translate3d(-4%, -104%, 0); }
+.ec.is-out .ec-panel--b { transform: translate3d(4%, 104%, 0); }
+.ec.is-fast .ec-panel { transition-duration: .3s; transition-delay: 0s; }
+
+/* ---------- Poster: the same frame, at rest, inside the page ---------- */
+.ec--poster {
+  --ec-s: .62cqi;
+  --ec-pad: clamp(14px, 3cqi, 28px);
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  border: var(--stroke-w) solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--cel-offset) var(--cel-offset) 0 var(--cel);
+}
+.ec--poster .ec-lines { width: 240%; }
+.ec--poster .ec-core { padding-block: 56px; }
+.ec--poster, .ec--poster * { animation: none !important; }
+@media (max-width: 640px) {
+  .ec--poster { aspect-ratio: 4 / 5; --ec-s: 1.1cqi; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 560px) {
+  .ec-title { flex-direction: column; }
+  .ec-name { justify-items: center; }
+  .ec-hud--tl .ec-hud__en, .ec-hud--tl .ec-hud__rule { display: none; }
+  .ec--overlay { --ec-s: 1.9vw; }
+}
+
+/* ---------- Reduced motion: static card, no loops (base CSS shortens the rest) ---------- */
+@media (prefers-reduced-motion: reduce) { .ec-lines { animation: none; } }
+html[data-motion="reduce"] .ec-lines { animation: none; }
+.ec.is-static .ec-lines { animation: none; }
+.ec-bar--full { transform: none; }

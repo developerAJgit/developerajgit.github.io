@@ -1,0 +1,139 @@
+/* =====================================================================
+   NEXT EPISODE FOOTER · 次回予告 (prefix .nxt-, hooks data-nxt-*)
+   Needs core/anime-tokens.css + core/anime-base.css. Pair with script.js.
+   1. Footer shell  2. Stamp + title + CTAs  3. Marquee band  4. Columns
+   5. Legal  6. Back-to-top orb  7. Reduced motion
+   ===================================================================== */
+
+/* ---------- 1. Shell ---------- */
+.nxt {
+  --nxt-dur: 36s;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; gap: clamp(28px, 4vw, 48px);
+  padding: clamp(28px, 5vw, 64px) 0 var(--sp-5);
+  border: var(--stroke-w) solid var(--stroke); border-radius: var(--radius-lg);
+  background: linear-gradient(170deg, var(--bg-2), var(--surface-solid));
+  box-shadow: var(--cel-offset) var(--cel-offset) 0 var(--cel);
+}
+.nxt > * { min-width: 0; }
+.nxt-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .8; }
+.nxt-top, .nxt-cols, .nxt-legal { padding-inline: clamp(18px, 4vw, 56px); }
+
+/* ---------- 2. Stamp, title, CTAs ---------- */
+.nxt-top { display: grid; gap: var(--sp-4); justify-items: start; position: relative; }
+.nxt-stamp {
+  display: inline-grid; gap: 4px; padding: 10px 18px 12px;
+  border: 4px double var(--sfx); border-radius: 10px; color: var(--sfx);
+  transform: rotate(-3deg);
+}
+.nxt-stamp__jp { font: 400 clamp(2rem, 1.4rem + 2.4vw, 3.2rem)/1 var(--brush); letter-spacing: .12em; }
+.nxt-stamp__en { font: 600 var(--fs-xs)/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; border-top: 2px solid currentColor; padding-top: 6px; }
+.nxt-ep { margin: 0; }
+.nxt-title {
+  max-width: 17ch; margin: 0;
+  font: 700 clamp(2.1rem, 1.2rem + 4.6vw, 4.6rem)/1.05 var(--display); letter-spacing: -.015em; text-wrap: balance;
+}
+.nxt-title .a-word { display: inline-block; }
+.nxt-title.is-kinetic .a-word { animation: nxt-rise .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 55ms); }
+.nxt-title.is-kinetic .a-word:nth-child(5n+3) { color: var(--accent-text); }
+@keyframes nxt-rise { from { transform: translateY(.55em) skewY(5deg); } to { transform: none; } }
+.nxt-cta { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: var(--sp-2); }
+.nxt-cta .a-btn { min-height: 48px; }
+
+/* ---------- 3. Marquee band ---------- */
+.nxt-band {
+  display: flex; align-items: center; gap: 12px; padding-right: clamp(12px, 3vw, 24px);
+  background: var(--accent); color: var(--accent-ink);
+  border-block: var(--stroke-w) solid var(--stroke);
+  transform: rotate(-1.2deg) scale(1.02);
+}
+.nxt-band__view { flex: 1 1 0; min-width: 0; overflow: hidden; }
+.nxt-band__rail { display: flex; width: max-content; animation: nxt-x var(--nxt-dur) linear infinite; will-change: transform; }
+.nxt-band__list { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.nxt-band__list li {
+  display: inline-flex; align-items: center; gap: 1.1em; padding: 14px 1.1em 14px 0; white-space: nowrap;
+  font: 400 clamp(1.1rem, .9rem + 1vw, 1.7rem)/1 var(--impact); text-transform: uppercase; letter-spacing: .02em;
+}
+.nxt-band__list li::after { content: "★"; content: "★" / ""; font-size: .6em; }
+.nxt-band__list li:nth-child(even)::after { content: "次回"; content: "次回" / ""; font: 800 .6em/1 var(--jp); }
+.nxt-band:hover .nxt-band__rail, .nxt-band:focus-within .nxt-band__rail,
+.nxt-band.is-paused .nxt-band__rail, .nxt-band.is-offscreen .nxt-band__rail { animation-play-state: paused; }
+@keyframes nxt-x { to { transform: translate3d(-50%, 0, 0); } }
+.nxt-pause {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em; flex: none;
+  min-height: 44px; min-width: 44px; padding: 0 14px;
+  border: var(--stroke-w) solid var(--accent-ink); border-radius: var(--radius-pill);
+  background: transparent; color: var(--accent-ink); cursor: pointer;
+  font: 600 var(--fs-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.nxt-pause:hover { background: var(--accent-ink); color: var(--accent); }
+.nxt-pause:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+.nxt-pause__icon { position: relative; width: 10px; height: 12px; flex: none; }
+.nxt-pause__icon::before, .nxt-pause__icon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3.5px; background: currentColor; border-radius: 1px; }
+.nxt-pause__icon::before { left: 0; }
+.nxt-pause__icon::after { right: 0; }
+.nxt-pause[aria-pressed="true"] .nxt-pause__icon::before { width: 10px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.nxt-pause[aria-pressed="true"] .nxt-pause__icon::after { display: none; }
+@media (max-width: 520px) { .nxt-pause__txt { display: none; } .nxt-pause { padding: 0; } }
+
+/* ---------- 4. Columns ---------- */
+.nxt-cols { display: grid; gap: var(--sp-6) var(--sp-5); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .nxt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nxt-col--now { grid-column: 1 / -1; } }
+@media (max-width: 400px) { .nxt-cols { grid-template-columns: minmax(0, 1fr); } }
+.nxt-col { display: grid; gap: var(--sp-3); align-content: start; }
+.nxt-col ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.nxt-col__title { display: flex; align-items: baseline; gap: .6em; margin: 0; font: 600 var(--fs-xs)/1.2 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.nxt-col__title [lang="ja"] { font-family: var(--jp); font-weight: 800; color: var(--accent-text); letter-spacing: .08em; }
+.nxt-col a {
+  display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere;
+  color: var(--ink); text-decoration: none; font-weight: 500;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
+  transition: background-size var(--dur-2) var(--ease), color var(--dur-1) var(--ease);
+}
+.nxt-col a:hover { color: var(--accent-text); background-size: 100% 2px; }
+.nxt-col a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.nxt-status { display: flex; align-items: flex-start; gap: .6em; margin: 0; color: var(--ink); font-size: var(--fs-sm); }
+.nxt-dot { flex: none; width: 9px; height: 9px; margin-top: .45em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); animation: nxt-pulse 2s ease-in-out infinite; }
+@keyframes nxt-pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
+.nxt-clock { margin: 0; font: 500 var(--fs-md)/1.3 var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- 5. Legal ---------- */
+.nxt-legal { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-top: var(--sp-4); border-top: 1px dashed var(--line); }
+.nxt-tbc { margin: 0; font: 700 var(--fs-md)/1.2 var(--display); letter-spacing: .04em; color: var(--ink); }
+.nxt-copy { margin: 0; font: 500 var(--fs-xs)/1.5 var(--mono); color: var(--muted); }
+
+/* ---------- 6. Back-to-top orb ---------- */
+.nxt-orb {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: var(--z-sticky);
+  display: grid; place-items: center; width: 56px; height: 56px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--surface-solid); color: var(--ink);
+  box-shadow: 0 0 0 var(--stroke-w) var(--stroke), 3px 3px 0 var(--stroke-w) var(--cel);
+  opacity: 0; transform: translateY(16px) scale(.8); visibility: hidden; pointer-events: none;
+  transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease-back), visibility 0s linear var(--dur-2);
+}
+.nxt-orb[hidden] { display: none; }
+.nxt-orb.is-on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.nxt-orb:hover { color: var(--accent-text); }
+.nxt-orb:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.nxt-orb svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.nxt-orb__track, .nxt-orb__ring { fill: none; stroke-width: 3; }
+.nxt-orb__track { stroke: var(--line); }
+.nxt-orb__ring { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 131.95; stroke-dashoffset: 131.95; }
+.nxt-orb__arrow { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transform-origin: 24px 24px; }
+
+.nxt-filler { height: 120vh; border: 1.5px dashed var(--line); border-radius: var(--radius); background: radial-gradient(var(--tone) 1.2px, transparent 1.7px) 0 0 / 12px 12px; }
+
+/* ---------- 7. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nxt-band { transform: none; }
+  .nxt-band__rail, .nxt-title.is-kinetic .a-word, .nxt-dot { animation: none; }
+  .nxt-band__view { overflow-x: auto; }
+  .nxt-orb { transition: none; }
+}
+html[data-motion="reduce"] .nxt-band { transform: none; }
+html[data-motion="reduce"] :is(.nxt-band__rail, .nxt-title.is-kinetic .a-word, .nxt-dot) { animation: none; }
+html[data-motion="reduce"] .nxt-band__view { overflow-x: auto; }
+html[data-motion="reduce"] .nxt-orb { transition: none; }
+@media (prefers-reduced-motion: reduce) { .nxt [data-nxt-clone] { display: none; } }
+html[data-motion="reduce"] .nxt [data-nxt-clone] { display: none; }

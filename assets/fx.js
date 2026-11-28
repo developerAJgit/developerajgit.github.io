@@ -8,12 +8,14 @@
 
   /* ---------- Themes ---------- */
   var THEMES = [
+    { id: 'leaf', name: 'Leaf Shinobi', jp: '忍', dots: ['#ff7a1a', '#ffd23f', '#3b82ff'] },
     { id: 'midnight', name: 'Midnight Chakra', jp: '夜', dots: ['#4cc9ff', '#8b5cf6', '#f5b544'] },
-    { id: 'ember', name: 'Ember Scroll', jp: '炎', dots: ['#ffd166', '#ff8a3d', '#ff3d6e'] },
-    { id: 'jade', name: 'Jade Spirit', jp: '翠', dots: ['#9ff7f5', '#00e6c3', '#38bdf8'] },
-    { id: 'sakura', name: 'Sakura Dawn', jp: '桜', dots: ['#d6336c', '#7c3aed', '#d97706'] }
+    { id: 'ember', name: 'Fire Style', jp: '炎', dots: ['#ffd166', '#ff8a3d', '#ff3d6e'] },
+    { id: 'jade', name: 'Wind Style', jp: '風', dots: ['#9ff7f5', '#00e6c3', '#38bdf8'] },
+    { id: 'sakura', name: 'Sakura Dawn', jp: '桜', dots: ['#d6336c', '#7c3aed', '#d97706'] },
+    { id: 'manga', name: 'Manga Ink', jp: '漫', dots: ['#121212', '#c1121f', '#e09f00'] }
   ];
-  var current = function () { return root.getAttribute('data-theme') || 'midnight'; };
+  var current = function () { return root.getAttribute('data-theme') || 'leaf'; };
   var meta = document.querySelector('meta[name="theme-color"]');
   var opts = [];
   function setTheme(id, save) {
@@ -67,12 +69,16 @@
       canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     var spawn = function (anywhere) {
+      if (kind === 'leaf') return { x: anywhere ? Math.random() * W : -20 - Math.random() * 60, y: Math.random() * H * (anywhere ? 1 : .7), vx: .6 + Math.random() * 1.1, vy: .25 + Math.random() * .55, r: 6 + Math.random() * 6, a: Math.random() * 6.28, va: (Math.random() - .5) * .06, sw: Math.random() * 6.28, o: .5 + Math.random() * .4, c: LEAF_COLORS[(Math.random() * LEAF_COLORS.length) | 0] };
       if (kind === 'petal') return { x: Math.random() * W, y: anywhere ? Math.random() * H : -20, vx: .25 + Math.random() * .6, vy: .45 + Math.random() * .7, r: 5 + Math.random() * 5, a: Math.random() * 6.28, va: (Math.random() - .5) * .03, sw: Math.random() * 6.28, o: .45 + Math.random() * .4 };
       return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 10, vx: (Math.random() - .5) * .25, vy: -(.15 + Math.random() * .55), r: .7 + Math.random() * 1.7, tw: Math.random() * 6.28, o: .25 + Math.random() * .65 };
     };
+    var LEAF_COLORS = ['104,190,92', '150,205,80', '255,150,40', '230,110,30'];
+    var gust = 0;
+    window.addEventListener('leaf:gust', function () { gust = 1; });
     var reset = function () {
       rgb = getComputedStyle(root).getPropertyValue('--particle').trim() || rgb;
-      kind = current() === 'sakura' ? 'petal' : 'spark';
+      kind = current() === 'sakura' ? 'petal' : current() === 'leaf' ? 'leaf' : 'spark';
       var n = W < 700 ? 14 : 36;
       parts = []; for (var i = 0; i < n; i++) parts.push(spawn(true));
     };
@@ -81,12 +87,25 @@
       ctx.beginPath(); ctx.moveTo(0, -p.r); ctx.quadraticCurveTo(p.r * .9, -p.r * .2, 0, p.r); ctx.quadraticCurveTo(-p.r * .9, -p.r * .2, 0, -p.r); ctx.fill();
       ctx.restore();
     };
+    var leaf = function (p) {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(p.sw * 1.7)));
+      ctx.fillStyle = 'rgba(' + p.c + ',' + p.o + ')';
+      ctx.beginPath(); ctx.moveTo(-p.r, 0); ctx.quadraticCurveTo(0, -p.r * .75, p.r, 0); ctx.quadraticCurveTo(0, p.r * .75, -p.r, 0); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,' + (p.o * .35) + ')'; ctx.lineWidth = .8;
+      ctx.beginPath(); ctx.moveTo(-p.r * 1.25, 0); ctx.lineTo(p.r * .8, 0); ctx.stroke();
+      ctx.restore();
+    };
     var frame = function () {
       ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = kind === 'petal' ? 'source-over' : 'lighter';
+      ctx.globalCompositeOperation = kind === 'spark' ? 'lighter' : 'source-over';
+      gust *= .985;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
-        if (kind === 'petal') {
+        if (kind === 'leaf') {
+          p.sw += .03; p.x += p.vx * (1 + gust * 7) + Math.sin(p.sw) * .6; p.y += p.vy + Math.cos(p.sw * .8) * .5 - gust * 1.2 * Math.sin(p.sw); p.a += p.va * (1 + gust * 6);
+          if (p.x > W + 30 || p.y > H + 30) parts[i] = spawn(false);
+          leaf(p);
+        } else if (kind === 'petal') {
           p.sw += .02; p.x += p.vx + Math.sin(p.sw) * .4; p.y += p.vy; p.a += p.va;
           if (p.y > H + 20 || p.x > W + 20) parts[i] = spawn(false);
           petal(p);
@@ -117,15 +136,7 @@
     el.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
 
-  /* ---------- MVP card tilt ---------- */
-  var wrap = document.querySelector('.mvp-wrap'), card = wrap && wrap.querySelector('.mvp-card');
-  if (wrap && card && !RM && window.matchMedia('(hover: hover)').matches) {
-    wrap.addEventListener('pointermove', function (e) {
-      var r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = 'rotateY(' + (x * 12).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg)';
-    });
-    wrap.addEventListener('pointerleave', function () { card.style.transform = ''; });
-  }
+  /* MVP card 3D tilt + flip now lives in depth.js */
 
   /* ---------- Scroll progress ---------- */
   var bar = document.querySelector('.progress i');

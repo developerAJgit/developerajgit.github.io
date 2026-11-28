@@ -1,0 +1,132 @@
+/* =====================================================================
+   Depth layer · 立体
+   3D everywhere it helps: hero parallax scene, extruded headings,
+   flip-able holographic MVP card with an orbiting seal ring,
+   pointer/gyro tilt with glare on cards, 3D scroll reveals, 3D keys.
+   All motion is off with prefers-reduced-motion or the kit's motion toggle.
+   ===================================================================== */
+@property --rx { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --ry { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --flip { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --spin { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+:root { --extrude: color-mix(in srgb, var(--accent) 42%, #000); }
+:root[data-theme="sakura"], :root[data-theme="manga"] { --extrude: color-mix(in srgb, var(--accent) 35%, #fff); }
+
+/* ---------- Hero: parallax scene driven by --px / --py (-1…1) ---------- */
+.hero { --px: 0; --py: 0; perspective: 1200px; }
+.hero-kanji { translate: calc(var(--px) * -46px) calc(var(--py) * -30px); transition: translate .25s ease-out; }
+.hero-main { translate: calc(var(--px) * 10px) calc(var(--py) * 8px); transition: translate .25s ease-out; }
+.mvp-wrap { translate: calc(var(--px) * 26px) calc(var(--py) * 18px); transition: translate .25s ease-out; }
+.stats { translate: calc(var(--px) * 6px) 0; transition: translate .3s ease-out; }
+
+/* Extruded 3D headline; the extrusion leans away from the pointer */
+.hero h1 {
+  --ex: calc(1px + var(--px) * -1.2px); --ey: calc(1.4px + var(--py) * -1px);
+  filter: drop-shadow(var(--ex) var(--ey) 0 var(--extrude)) drop-shadow(var(--ex) var(--ey) 0 var(--extrude))
+          drop-shadow(var(--ex) var(--ey) 0 var(--extrude)) drop-shadow(var(--ex) var(--ey) 0 var(--extrude))
+          drop-shadow(0 18px 24px rgba(0, 0, 0, .35));
+}
+.hero h1 .grad { filter: none !important; }
+.section-head h2 { filter: drop-shadow(1.5px 2px 0 var(--extrude)) drop-shadow(1.5px 2px 0 var(--extrude)) drop-shadow(0 10px 18px rgba(0, 0, 0, .25)); }
+.stats dd, .impact strong, .cred-summary strong, .mvp-big b { text-shadow: none; }
+.stats dd { filter: drop-shadow(1px 2px 0 var(--extrude)) drop-shadow(1px 2px 0 var(--extrude)); }
+
+/* ---------- MVP card: 3D stage, flip, glare, foil, orbit ---------- */
+.mvp-wrap { transform-style: preserve-3d; perspective: 1000px; container-type: inline-size; }
+.mvp-flip {
+  position: relative; transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip)));
+  transition: --flip .9s cubic-bezier(.3, 1.4, .5, 1), --rx .6s var(--ease), --ry .6s var(--ease);
+  --tx: 0; --ty: 0; --gx: 50%; --gy: 30%;
+}
+.mvp-flip.tilting { transition: --flip .9s cubic-bezier(.3, 1.4, .5, 1), --rx .08s linear, --ry .08s linear; }
+.mvp-flip.idle { animation: idle-sway 9s ease-in-out infinite; }
+@keyframes idle-sway { 0%, 100% { --rx: 4deg; --ry: -9deg; } 50% { --rx: -3deg; --ry: 9deg; } }
+.mvp-flip.flipped { --flip: 180deg; }
+.mvp-flip .mvp-card { transform: none !important; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--shadow), 0 40px 70px -30px rgba(0, 0, 0, .7); }
+/* Inner layers drift at different depths */
+.mvp-flip .mvp-photo img { translate: calc(var(--tx) * -12px) calc(var(--ty) * -12px); scale: 1.1; }
+.mvp-flip .mvp-badge { translate: calc(var(--tx) * 12px) calc(var(--ty) * 10px); box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .6); }
+.mvp-flip .mvp-big b { display: inline-block; translate: calc(var(--tx) * 10px) calc(var(--ty) * 8px); filter: drop-shadow(1.5px 2px 0 var(--extrude)) drop-shadow(1.5px 2px 0 var(--extrude)) drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.glare3d, .foil3d { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; }
+.glare3d { background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .38), rgba(255, 255, 255, .08) 25%, transparent 55%); mix-blend-mode: overlay; }
+.foil3d { opacity: .22; mix-blend-mode: color-dodge;
+  background: linear-gradient(115deg, transparent 20%, #ff7ad9 32%, #7af0ff 42%, #fff27a 52%, #8aff9e 62%, transparent 74%);
+  background-size: 260% 260%; background-position: calc(50% + var(--tx) * 40%) calc(50% + var(--ty) * 40%); }
+:root[data-theme="sakura"] .foil3d, :root[data-theme="manga"] .foil3d { opacity: .14; mix-blend-mode: multiply; }
+
+.mvp-flip-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: 14px; padding: 7px 11px; min-height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 600 12.5px/1 var(--mono); letter-spacing: .04em; cursor: pointer; vertical-align: middle; transition: border-color .2s, color .2s; }
+.mvp-flip-btn:hover { border-color: var(--accent); color: var(--ink); }
+.mvp-flip-btn span { display: inline-block; transition: transform .5s var(--ease); }
+.mvp-flip-btn:hover span { transform: rotate(-180deg); }
+
+.mvp-back {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px; overflow: hidden;
+  border-radius: 22px; border: 1px solid var(--line); color: var(--ink);
+  background: radial-gradient(120% 80% at 80% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
+              repeating-linear-gradient(135deg, transparent 0 14px, var(--tone) 14px 15px),
+              linear-gradient(160deg, var(--surface-solid), var(--bg-2));
+  box-shadow: var(--shadow), 0 40px 70px -30px rgba(0, 0, 0, .7);
+  transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.mvp-back-k { margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.mvp-back h3 { font: 700 34px/1.05 var(--display); filter: drop-shadow(1.5px 2px 0 var(--extrude)); }
+.mvp-back h3 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mvp-back ul { display: grid; gap: 10px; margin-top: 6px; }
+.mvp-back li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: baseline; padding-bottom: 10px; border-bottom: 1px dashed var(--line); font-size: 15px; color: var(--ink-2); }
+.mvp-back li b { font: 600 13px/1.3 var(--mono); color: var(--accent); }
+.mvp-back-hanko { position: absolute; right: 22px; bottom: 70px; font: 400 64px/1 var(--brush); color: #e23a2b; opacity: .2; transform: rotate(-12deg); }
+.mvp-back .mvp-flip-btn { margin: auto 0 0; align-self: flex-start; }
+
+/* Seal ring orbiting through the card (items behind the card are hidden by it) */
+.orbit3d { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none;
+  transform: rotateX(74deg) rotateY(-8deg); animation: orbit-spin 22s linear infinite; }
+@keyframes orbit-spin { to { --spin: 360deg; } }
+.orbit3d i { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; display: grid; place-items: center; font: 400 20px/1 var(--brush); font-style: normal;
+  color: var(--accent); border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--surface-solid) 70%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: rotateZ(calc(var(--a) + var(--spin))) translateY(-64cqi) rotateZ(calc(-1 * (var(--a) + var(--spin)))) rotateX(-74deg); }
+.swirl { translate: 0 0 -140px; }
+
+/* ---------- Generic 3D tilt cards ---------- */
+.tilt3d { --tx: 0; --ty: 0; --gx: 50%; --gy: 0%; will-change: transform; }
+.tilt3d.tilting { transition: transform .08s linear, border-color .3s, box-shadow .3s !important; }
+.tilt3d.settle { transition: transform .6s var(--ease), border-color .3s, box-shadow .3s !important; }
+.tilt3d .glare3d { z-index: 1; opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; }
+.tilt3d.tilting .glare3d { opacity: 1; }
+.tilt3d :is(h3, h4, b, .rank, .kicker, strong, dd, img) { transition: translate .2s ease-out; }
+.tilt3d :is(h3, h4, .principles b, strong, dd) { translate: calc(var(--tx) * 5px) calc(var(--ty) * 4px); }
+.tilt3d .rank { translate: calc(var(--tx) * 9px) calc(var(--ty) * 8px); box-shadow: 0 8px 16px -6px rgba(0, 0, 0, .6), 0 0 16px -2px var(--accent); }
+.tilt3d.scroll-card img { translate: calc(var(--tx) * -8px) calc(var(--ty) * -8px); }
+.tilt3d.tilting { box-shadow: var(--shadow), 0 30px 50px -24px rgba(0, 0, 0, .65); }
+
+/* ---------- 3D scroll reveals: panels swing up out of the page ---------- */
+.reveal { transform: perspective(1000px) rotateX(24deg) translateY(34px) scale(.97); transform-origin: 50% 100%; }
+.reveal.in { transform: none; }
+
+/* ---------- 3D keys: hand seals and buttons ---------- */
+.seal { box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 30%, #000), 0 12px 18px -6px rgba(0, 0, 0, .5); transform: translateY(0); }
+.seal:hover { transform: translateY(-2px); box-shadow: 0 8px 0 color-mix(in srgb, var(--accent) 35%, #000), 0 16px 22px -8px rgba(0, 0, 0, .55), 0 0 18px -6px var(--accent); }
+.seal:active, .seal.hit { transform: translateY(5px) scale(1); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 30%, #000), 0 2px 6px -2px rgba(0, 0, 0, .5); }
+.seal b { filter: drop-shadow(1px 1.5px 0 var(--extrude)); }
+.btn.primary { box-shadow: 0 5px 0 var(--extrude), 0 14px 30px -12px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn.primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--extrude); }
+
+/* Stats: hover lifts the plate in 3D */
+.stats > div { transform-style: preserve-3d; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kanji, .hero-main, .mvp-wrap, .stats { translate: none !important; }
+  .mvp-flip.idle, .orbit3d { animation: none !important; }
+  .reveal { transform: none; }
+}
+html[data-motion="reduce"] :is(.hero-kanji, .hero-main, .mvp-wrap, .stats) { translate: none !important; }
+html[data-motion="reduce"] :is(.mvp-flip.idle, .orbit3d) { animation: none !important; }
+html[data-motion="reduce"] .reveal { transform: none; }
+@media (max-width: 960px) {
+  .orbit3d i { width: 28px; height: 28px; left: -14px; top: -14px; font-size: 16px; }
+}
+
+/* Let the tilted 3D card and orbit spill past the hero edge (html/body already stop sideways scroll) */
+.hero.wrap { overflow-x: visible; }

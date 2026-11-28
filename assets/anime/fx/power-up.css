@@ -1,0 +1,37 @@
+/* =====================================================================
+   Power-up (charge) button — pair with power-up.js
+   Hold to charge: the gauge fills, glow grows, the button trembles,
+   then it bursts on release when fully charged.
+   ===================================================================== */
+.fx-powerup {
+  --charge: 0;
+  --fx-pu: var(--accent, #4cc9ff);
+  --fx-pu-2: var(--accent-2, #8b5cf6);
+  position: relative; overflow: hidden; isolation: isolate; touch-action: none; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 0 calc(var(--charge) * 34px) calc(var(--charge) * 6px) color-mix(in srgb, var(--fx-pu) 70%, transparent);
+  transition: box-shadow .15s;
+}
+.fx-powerup::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--fx-pu-2), var(--fx-pu));
+  transform-origin: 0 50%; transform: scaleX(var(--charge));
+  opacity: .9;
+}
+.fx-powerup::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: repeating-linear-gradient(115deg, transparent 0 10px, rgba(255, 255, 255, .18) 10px 14px);
+  background-size: 200% 100%;
+  opacity: calc(var(--charge) * 1.2);
+  animation: fx-pu-stripes .6s linear infinite;
+}
+@keyframes fx-pu-stripes { to { background-position: -28px 0; } }
+.fx-powerup.is-charging { animation: fx-pu-tremble .09s linear infinite; animation-play-state: paused; }
+.fx-powerup.is-hot { animation-play-state: running; }
+@keyframes fx-pu-tremble { 25% { translate: -1px .5px; } 50% { translate: 1px -.5px; } 75% { translate: -.5px -1px; } }
+.fx-powerup.is-full { color: var(--accent-ink, #03111f); }
+.fx-powerup.is-released { animation: fx-pu-release .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes fx-pu-release { 30% { transform: scale(1.12); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-powerup::after, .fx-powerup.is-charging, .fx-powerup.is-released { animation: none; }
+}

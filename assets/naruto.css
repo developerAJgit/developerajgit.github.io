@@ -1,0 +1,231 @@
+/* =====================================================================
+   Shinobi layer · 忍
+   Naruto-inspired theme on top of styles.css and the Anime UI kit:
+   orange + black + chakra blue, swirl motifs, headband plate, scrolls,
+   hand seals, leaves and shuriken. Original art only (no characters,
+   logos or official symbols).
+   ===================================================================== */
+
+/* ---------- Tokens: Leaf Shinobi (default) ---------- */
+:root[data-theme="leaf"] {
+  --bg: #0c0a10;
+  --bg-2: #1d1220;
+  --surface: rgba(255, 170, 90, .055);
+  --surface-2: rgba(255, 170, 90, .105);
+  --surface-solid: #191118;
+  --ink: #fff6ec;
+  --ink-2: #ecd5bf;
+  --muted: #b39a86;
+  --line: rgba(255, 170, 90, .2);
+  --accent: #ff7a1a;
+  --accent-2: #3b82ff;
+  --accent-3: #ffd23f;
+  --accent-ink: #1d0a00;
+  --accent-soft: rgba(255, 122, 26, .15);
+  --accent-text: #ff8f3d;
+  --grad: linear-gradient(100deg, #ffd23f 0%, #ff7a1a 48%, #ff4d1a 72%, #3b82ff 100%);
+  --aura-1: #ff6a00; --aura-2: #1f4fd8; --aura-3: #ffb400;
+  --stars: .55;
+  --particle: 255, 150, 60;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 24px 60px -30px rgba(0, 0, 0, .85);
+  --stroke: rgba(255, 240, 225, .9);
+  --cel: #3b82ff;
+  --tone: rgba(255, 170, 90, .16);
+  --speed: rgba(255, 210, 160, .1);
+  --sfx: #ffd23f;
+  --glow: 255, 122, 26;
+  color-scheme: dark;
+}
+:root[data-theme="manga"] {
+  --bg: #f4f1ea; --bg-2: #e9e4d8;
+  --surface: rgba(255, 255, 255, .55); --surface-2: rgba(255, 255, 255, .88); --surface-solid: #fffdf7;
+  --ink: #121212; --ink-2: #34312c; --muted: #5d5850; --line: rgba(18, 18, 18, .16);
+  --accent: #c1121f; --accent-2: #121212; --accent-3: #e09f00; --accent-ink: #ffffff;
+  --accent-soft: rgba(193, 18, 31, .1); --accent-text: #c1121f;
+  --grad: linear-gradient(100deg, #121212 0%, #c1121f 100%);
+  --aura-1: #ffd9d3; --aura-2: #e8e1d3; --aura-3: #f3dcc0;
+  --stars: 0; --particle: 193, 18, 31;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 18px 40px -28px rgba(0, 0, 0, .35);
+  --stroke: #121212; --cel: #121212; --tone: rgba(18, 18, 18, .22); --speed: rgba(18, 18, 18, .12); --sfx: #c1121f; --glow: 193, 18, 31;
+  color-scheme: light;
+}
+:root {
+  --chakra: #3b82ff;
+  --chakra-2: #8fd3ff;
+  --plate: linear-gradient(160deg, #eef2f7 0%, #b8c2cf 45%, #8792a3 55%, #dfe5ec 100%);
+  --cloth: #1f3f8f;
+  --impact: "Dela Gothic One", "Chakra Petch", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+/* Kunai cursor (desktop pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  html.shinobi-cursor, html.shinobi-cursor body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 L13 7 L10 10 Z' fill='%23d7dde6' stroke='%23111' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M2 2 L7 13 L10 10 Z' fill='%2399a3b2' stroke='%23111' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M10 10 L20 20' stroke='%23111' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M10 10 L20 20' stroke='%23ff7a1a' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='23' r='3.4' fill='none' stroke='%23111' stroke-width='2.2'/%3E%3C/svg%3E") 2 2, auto;
+  }
+  html.shinobi-cursor :is(a, button, [role="button"], [role="tab"], label, summary, .seal) { cursor: pointer; }
+  html.shinobi-cursor :is(input, textarea) { cursor: text; }
+}
+
+/* ---------- Headband plate brand mark ---------- */
+.brand .mark.plate {
+  width: 56px; height: 34px; border-radius: 7px; color: #2b3240;
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, .25), 0 0 0 3px var(--cloth), 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  font: 700 14px/1 var(--display); letter-spacing: .12em; text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+  transition: transform .3s var(--ease);
+}
+.brand .mark.plate::before, .brand .mark.plate::after { content: ""; position: absolute; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #5d6676; transform: translateY(-50%); box-shadow: 0 7px 0 #5d6676, 0 -7px 0 #5d6676; }
+.brand .mark.plate::before { left: 5px; } .brand .mark.plate::after { right: 5px; }
+.brand:hover .mark.plate { transform: rotate(-4deg) scale(1.05); }
+
+/* Command palette trigger in the nav */
+.scroll-btn { width: auto; padding: 0 12px; gap: 8px; display: inline-flex; align-items: center; font: 500 13px/1 var(--sans); }
+.scroll-btn kbd { white-space: nowrap; font: 500 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 720px) { .scroll-btn span, .scroll-btn kbd { display: none; } .scroll-btn { width: 40px; padding: 0; justify-content: center; } }
+
+/* ---------- Hero ---------- */
+.hero-kanji { font-size: clamp(150px, 22vw, 300px); opacity: .08; }
+.eyebrow .seal-dot { font: 400 15px/1 var(--brush); color: var(--accent); }
+.nindo { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font: 500 15px/1.4 var(--sans); color: var(--ink-2); }
+.nindo b { font: 400 22px/1 var(--brush); color: var(--accent); letter-spacing: .1em; }
+.nindo em { font-style: normal; color: var(--ink); }
+
+/* Swirl behind the MVP card (replaces the speed ring) */
+.mvp-wrap::before { display: none; }
+.swirl { position: absolute; inset: -16%; z-index: -1; pointer-events: none; opacity: .85; animation: swirl-spin 28s linear infinite; }
+.swirl svg { width: 100%; height: 100%; display: block; }
+@keyframes swirl-spin { to { transform: rotate(-360deg); } }
+
+/* Chakra spiral charge button */
+.rasen-btn { position: relative; isolation: isolate; overflow: visible !important; border-color: color-mix(in srgb, var(--chakra) 60%, var(--line)) !important; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rasen-btn .orb { position: relative; width: 22px; height: 22px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 40% 38%, #fff 0 18%, var(--chakra-2) 32%, var(--chakra) 62%, transparent 72%);
+  box-shadow: 0 0 calc(8px + var(--charge, 0) * 40px) calc(var(--charge, 0) * 10px) color-mix(in srgb, var(--chakra) 80%, transparent);
+  transform: scale(calc(1 + var(--charge, 0) * 1.4));
+  transition: box-shadow .1s; }
+.rasen-btn .orb::before, .rasen-btn .orb::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid transparent; border-top-color: #e6f6ff; border-left-color: rgba(230, 246, 255, .5); animation: orb-spin .6s linear infinite; }
+.rasen-btn .orb::after { inset: 2px; animation-duration: .35s; animation-direction: reverse; border-top-color: var(--chakra-2); }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+.rasen-btn.is-charging { animation: rasen-tremble .08s linear infinite; }
+@keyframes rasen-tremble { 25% { translate: -1px 1px; } 50% { translate: 1px -1px; } 75% { translate: -1px -1px; } }
+.rasen-btn .meter { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.rasen-btn .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--chakra-2), var(--chakra)); transform-origin: 0 50%; transform: scaleX(var(--charge, 0)); }
+
+/* Flying chakra orb + blast */
+.rasen-fly { position: fixed; z-index: 9990; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 42% 40%, #fff 0 14%, var(--chakra-2) 30%, var(--chakra) 58%, rgba(59, 130, 255, 0) 72%);
+  box-shadow: 0 0 60px 18px rgba(59, 130, 255, .55); }
+.rasen-fly::before, .rasen-fly::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 3px solid transparent; border-top-color: #fff; border-right-color: rgba(255, 255, 255, .45); animation: orb-spin .25s linear infinite; }
+.rasen-fly::after { inset: 18px; animation-direction: reverse; animation-duration: .18s; }
+
+/* ---------- Section heads as sealed scrolls ---------- */
+.section-head .num { position: relative; padding: 8px 12px 8px 10px; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent); border-left: 3px solid var(--accent); }
+.section-head.reveal { opacity: 1; filter: none; transform: none; clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--ease); }
+.section-head.reveal.in { clip-path: inset(0 0 0 0); }
+.section::before { background: linear-gradient(90deg, transparent, var(--line) 15%, color-mix(in srgb, var(--accent) 60%, transparent) 50%, var(--line) 85%, transparent); height: 2px; }
+.section::after { content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff7a1a' d='M12 0l2.6 8.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-3.6z'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%230c0a10'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: shuriken-idle 12s linear infinite; }
+@keyframes shuriken-idle { to { transform: rotate(360deg); } }
+
+/* Nindo quote in About */
+.nindo-quote { margin: 26px 0 0; padding: 18px 22px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--accent) 50%, var(--line)); background: var(--accent-soft); }
+.nindo-quote p { margin: 0 !important; font: 600 18px/1.45 var(--display) !important; color: var(--ink) !important; }
+.nindo-quote cite { display: block; margin-top: 8px; font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+/* ---------- Missions: hanko stamp on hover ---------- */
+.work { overflow: hidden; }
+.work::before { content: "任務"; position: absolute; right: 56px; top: 14px; z-index: 1; padding: 5px 6px; writing-mode: vertical-rl; font: 400 15px/1 var(--brush); color: #e23a2b; border: 2px solid #e23a2b; border-radius: 6px; opacity: 0; transform: scale(1.8) rotate(-14deg); transition: opacity .25s, transform .35s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
+.work:hover::before, .work:focus-within::before, .work.accepted::before { opacity: .85; transform: scale(1) rotate(-14deg); }
+.work.accepted::before { content: "完了"; }
+.work .accept { margin-top: 14px; align-self: flex-start; font: 600 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; min-height: 36px; }
+.work .accept:hover { border-color: var(--accent); color: var(--ink); }
+.work .accept[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.rank { font-family: var(--impact); }
+
+/* ---------- Jutsu Lab ---------- */
+.jutsu { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.jutsu-board { position: relative; padding: 22px; border-radius: 20px; overflow: hidden; }
+.chakra-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.chakra-bar { flex: 1; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--bg) 60%, transparent); border: 1px solid var(--line); overflow: hidden; }
+.chakra-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--chakra), var(--chakra-2)); box-shadow: 0 0 12px var(--chakra); transform-origin: 0 50%; transition: transform .35s var(--ease); }
+.chakra-row output { min-width: 3ch; text-align: right; color: var(--ink); }
+.seals { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.seal { position: relative; display: grid; place-items: center; gap: 4px; aspect-ratio: 1; min-height: 64px; padding: 6px 2px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--surface-2), var(--surface)); color: var(--ink); cursor: pointer; transition: transform .15s var(--ease), border-color .2s, box-shadow .2s; }
+.seal b { font: 400 clamp(22px, 3vw, 30px)/1 var(--brush); color: var(--accent); }
+.seal span { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.seal kbd { position: absolute; top: 5px; right: 6px; font: 500 9.5px/1 var(--mono); color: var(--muted); opacity: .7; }
+.seal:hover { border-color: var(--accent); box-shadow: 0 0 18px -6px var(--accent); transform: translateY(-2px); }
+.seal:active, .seal.hit { transform: scale(.92); border-color: var(--accent); background: var(--accent-soft); }
+.seq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; margin: 18px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); font: 400 22px/1 var(--brush); color: var(--accent); }
+.seq:empty::before { content: attr(data-empty); font: 400 14px/1.3 var(--sans); color: var(--muted); }
+.seq i { font-style: normal; animation: seq-pop .3s cubic-bezier(.2, 1.6, .4, 1); }
+.seq i + i::before { content: "›"; margin-right: 8px; font: 400 16px/1 var(--sans); color: var(--muted); }
+@keyframes seq-pop { from { transform: scale(1.8); opacity: 0; } }
+.jutsu-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.jutsu-actions .btn { padding: 12px 16px; font-size: 14px; }
+.scroll-list { display: grid; gap: 10px; }
+.jutsu-card { position: relative; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(150deg, var(--surface-2), var(--surface)); transition: border-color .3s, box-shadow .3s; }
+.jutsu-card h4 { display: flex; align-items: baseline; gap: 10px; font: 600 16px/1.25 var(--display); margin: 0 0 4px; }
+.jutsu-card h4 small { font: 400 16px/1 var(--brush); color: var(--accent); }
+.jutsu-card p { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); }
+.jutsu-card .recipe { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+.jutsu-card .recipe i { font: 400 15px/1 var(--brush); font-style: normal; padding: 5px 7px; border-radius: 7px; background: color-mix(in srgb, var(--bg) 45%, transparent); border: 1px solid var(--line); color: var(--ink); }
+.jutsu-card .recipe:hover i { border-color: var(--accent); }
+.jutsu-card.learned { border-color: var(--accent); box-shadow: 0 0 22px -10px var(--accent); }
+.jutsu-card.learned::after { content: "習得"; position: absolute; top: 10px; right: 12px; font: 400 13px/1 var(--brush); color: #e23a2b; border: 2px solid #e23a2b; border-radius: 5px; padding: 3px 4px; transform: rotate(-10deg); }
+.jutsu-log { margin-top: 14px; padding: 12px 14px; min-height: 104px; max-height: 150px; overflow: auto; border-radius: 12px; background: color-mix(in srgb, #000 55%, transparent); border: 1px solid var(--line); font: 400 12.5px/1.6 var(--mono); color: #cfe3ff; }
+.jutsu-log p { margin: 0; }
+.jutsu-log p b { color: var(--accent-3); font-weight: 500; }
+.jutsu-log p.err { color: #ff9a8a; }
+.jutsu-hint { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
+.jutsu-hint kbd { font: 500 11px/1 var(--mono); padding: 3px 6px; border-radius: 5px; border: 1px solid var(--line); }
+
+/* Smoke puff + clones + log substitution */
+.smoke { position: fixed; z-index: 9989; pointer-events: none; width: 160px; height: 160px; margin: -80px 0 0 -80px; }
+.smoke i { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #d9dbe2 55%, rgba(200, 204, 214, 0) 72%); opacity: .95; animation: puff .9s ease-out forwards; }
+@keyframes puff { from { transform: translate(0, 0) scale(.3); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1.7); opacity: 0; } }
+.clone { position: fixed; z-index: 9988; pointer-events: none; display: grid; place-items: center; width: 74px; height: 46px; border-radius: 9px; color: #2b3240; font: 700 18px/1 var(--display); letter-spacing: .12em;
+  background: var(--plate); box-shadow: inset 0 1px 0 #fff, 0 0 0 4px var(--cloth), 0 12px 30px -10px rgba(0, 0, 0, .7);
+  transition: transform .8s cubic-bezier(.2, .9, .2, 1), opacity .5s; }
+.sub-log { display: inline-block; padding: 0 .3em; border-radius: 10px; background: repeating-linear-gradient(90deg, #8a5a32 0 10px, #7a4d29 10px 13px); color: #f9e7cf; font-family: var(--display); }
+
+/* Toast */
+.ninja-toast { position: fixed; left: 50%; bottom: 26px; z-index: 9995; max-width: min(92vw, 460px); padding: 12px 18px; border-radius: 12px; transform: translate(-50%, 20px); opacity: 0;
+  background: color-mix(in srgb, var(--surface-solid) 92%, transparent); border: 1px solid var(--accent); color: var(--ink); font: 500 14.5px/1.4 var(--sans); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .7);
+  transition: transform .35s var(--ease), opacity .35s; pointer-events: none; text-align: center; }
+.ninja-toast.on { transform: translate(-50%, 0); opacity: 1; }
+.ninja-toast b { font: 400 17px/1 var(--brush); color: var(--accent); margin-right: 8px; }
+
+/* Shuriken throw on click */
+.shuriken { position: fixed; z-index: 9987; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23cfd6e0' stroke='%23111' stroke-width='.8' d='M12 0l2.6 8.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-3.6z'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23111'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: shuriken-fly .7s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes shuriken-fly { from { transform: translate(0, 0) rotate(0); opacity: 1; } 80% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)) rotate(1080deg); opacity: 0; } }
+.ramen { position: fixed; top: -40px; z-index: 9986; font-size: 30px; pointer-events: none; animation: ramen-fall linear forwards; }
+@keyframes ramen-fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+/* ---------- Status window → Shinobi registration ---------- */
+#profile .stat { max-width: none; }
+#profile .stat__avatar { background: var(--plate) !important; color: #2b3240 !important; box-shadow: 0 0 0 4px var(--cloth); }
+#profile .stat__initials { color: #2b3240; }
+
+/* ---------- Footer orb vs floating agent button ---------- */
+.nxt-orb { bottom: max(84px, env(safe-area-inset-bottom)) !important; }
+footer.nxt { width: min(1140px, 100% - 32px); margin: 40px auto 30px; }
+.nxt-legal a { color: inherit; }
+
+@media (max-width: 960px) {
+  .jutsu { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .seals { grid-template-columns: repeat(4, 1fr); }
+  .work::before { right: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swirl, .section::after, .rasen-btn .orb::before, .rasen-btn .orb::after, .rasen-btn.is-charging, .seq i { animation: none !important; }
+  .section-head.reveal { clip-path: none; }
+}
+html[data-motion="reduce"] :is(.swirl, .section::after) { animation: none; }
+html[data-motion="reduce"] .reveal { opacity: 1; transform: none; filter: none; }
+html[data-motion="reduce"] .section-head.reveal { clip-path: none; }
