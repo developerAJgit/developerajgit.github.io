@@ -55,7 +55,7 @@
   font: 400 clamp(1.1rem, .9rem + 1vw, 1.7rem)/1 var(--impact); text-transform: uppercase; letter-spacing: .02em;
 }
 .nxt-band__list li::after { content: "★"; content: "★" / ""; font-size: .6em; }
-.nxt-band__list li:nth-child(even)::after { content: "次回"; content: "次回" / ""; font: 800 .6em/1 var(--jp); }
+.nxt-band__list li:nth-child(even)::after { content: "✦"; content: "✦" / ""; font: 800 .6em/1 var(--jp); }
 .nxt-band:hover .nxt-band__rail, .nxt-band:focus-within .nxt-band__rail,
 .nxt-band.is-paused .nxt-band__rail, .nxt-band.is-offscreen .nxt-band__rail { animation-play-state: paused; }
 @keyframes nxt-x { to { transform: translate3d(-50%, 0, 0); } }

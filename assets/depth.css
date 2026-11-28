@@ -130,3 +130,30 @@ html[data-motion="reduce"] .reveal { transform: none; }
 
 /* Let the tilted 3D card and orbit spill past the hero edge (html/body already stop sideways scroll) */
 .hero.wrap { overflow-x: visible; }
+
+/* ---------- 3D trophy in the MVP card ---------- */
+.mvp-photo { background: radial-gradient(80% 70% at 50% 35%, #4a2414, #1d0f0a 75%); aspect-ratio: 4 / 4.4; }
+.mvp-photo::after { background: linear-gradient(to top, rgba(20, 10, 6, .7), transparent 40%); pointer-events: none; }
+.trophy3d { position: absolute; inset: 0; z-index: 0; cursor: grab; touch-action: pan-y; outline-offset: -4px; }
+.trophy3d.grabbing { cursor: grabbing; }
+.trophy3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.mvp-photo.has-3d img { opacity: 0; }
+.mvp-photo:not(.has-3d) .trophy3d, .mvp-photo:not(.has-3d) .trophy-hint { display: none; }
+.trophy-hint { position: absolute; right: 12px; top: 12px; z-index: 2; font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; padding: 6px 9px; border-radius: 99px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .25); pointer-events: none; }
+.mvp-flip .mvp-photo.has-3d img { translate: none; }
+.mvp-back { gap: 10px; }
+.mvp-back-photo { width: 100%; height: 120px; object-fit: cover; object-position: 50% 66%; border-radius: 12px; border: 1px solid var(--line); }
+.mvp-back h3 { font-size: 28px; }
+.mvp-back li { padding-bottom: 7px; font-size: 14px; }
+
+/* Orbit: small 3D shuriken instead of characters */
+.orbit3d i { border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff9a4a' stroke='%232a0f00' stroke-width='.8' d='M12 0l2.6 8.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-3.6z'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%232a0f00'/%3E%3C/svg%3E") center / 70% no-repeat; box-shadow: none; filter: drop-shadow(0 0 6px rgba(255, 138, 61, .7)); }
+
+/* 3D section divider shuriken: spins on two axes */
+.section::after { animation: shuriken-3d 9s linear infinite; }
+@keyframes shuriken-3d { to { transform: perspective(200px) rotateY(360deg) rotateZ(720deg); } }
+/* Timeline dots as lit spheres */
+.timeline li::before, .mvp-timeline li.key::before { background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--accent) 45%, color-mix(in srgb, var(--accent) 40%, #000) 100%); }
+.foil3d { opacity: .1; }
+.mvp-photo.has-3d::after { background: linear-gradient(to top, rgba(20, 10, 6, .55), transparent 28%); }
+.mvp-photo.has-3d .mvp-badge { bottom: auto; top: 12px; left: 12px; }

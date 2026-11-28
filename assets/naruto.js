@@ -31,7 +31,7 @@
   function toast(jp, msg) {
     if (!toastEl) { toastEl = h('div', 'ninja-toast'); toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
     toastEl.innerHTML = '';
-    if (jp) { var b = h('b', '', jp); b.setAttribute('lang', 'ja'); b.setAttribute('aria-hidden', 'true'); toastEl.appendChild(b); }
+    if (jp) { var b = h('b', '', jp); b.setAttribute('aria-hidden', 'true'); toastEl.appendChild(b); }
     toastEl.appendChild(document.createTextNode(msg));
     toastEl.classList.add('on');
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
@@ -71,12 +71,12 @@
       holding = false; cancelAnimationFrame(raf); btn.classList.remove('is-charging');
       var lv = level; set(0);
       if (lv >= 1) release();
-      else if (lv > .15) { var c = centre(btn); if (FX.onomatopoeia) FX.onomatopoeia('プスッ', c.x, c.y - 30); toast('惜', 'Not enough chakra. Hold until the meter is full.'); }
-      else toast('溜', 'Press and hold (or hold Space) to charge the chakra spiral.');
+      else if (lv > .15) { var c = centre(btn); if (FX.onomatopoeia) FX.onomatopoeia('FIZZ…', c.x, c.y - 30); toast('', 'Not enough chakra. Hold until the meter is full.'); }
+      else toast('', 'Press and hold (or hold Space) to charge the chakra spiral.');
     }
     function release() {
       var from = centre(btn), target = $('.mvp-card') || document.body, to = centre(target);
-      if (RM()) { hit('ドン!', to.x, to.y, target); toast('螺旋', 'Chakra spiral released. Let\'s build something.'); return; }
+      if (RM()) { hit('BOOM!', to.x, to.y, target); toast('', 'Chakra spiral released. Let\'s build something.'); return; }
       var orb = h('div', 'rasen-fly'); orb.setAttribute('aria-hidden', 'true');
       orb.style.left = from.x + 'px'; orb.style.top = from.y + 'px';
       root.appendChild(orb);
@@ -87,10 +87,10 @@
       ], { duration: 520, easing: 'cubic-bezier(.4,0,.6,1)' });
       anim.onfinish = function () {
         orb.remove();
-        hit('ドン!', to.x, to.y, target);
+        hit('BOOM!', to.x, to.y, target);
         if (FX.shockwave) FX.shockwave(to.x, to.y, { size: 420 });
         gust();
-        toast('螺旋', 'Chakra spiral released. Let\'s build something.');
+        toast('', 'Chakra spiral released. Let\'s build something.');
       };
     }
     btn.addEventListener('pointerdown', down);
@@ -142,10 +142,9 @@
 
     JUTSU.forEach(function (j) {
       var c = h('article', 'jutsu-card'); c.setAttribute('data-jutsu', j.id);
-      var t = h('h4'); t.appendChild(document.createTextNode(j.name + ' '));
-      var sm = h('small', '', j.jp); sm.setAttribute('lang', 'ja'); t.appendChild(sm);
+      var t = h('h4', '', j.name);
       var r = h('button', 'recipe'); r.type = 'button'; r.setAttribute('aria-label', 'Perform ' + j.name + ': ' + j.seq.join(', '));
-      j.seq.forEach(function (n) { var s = SEALS.filter(function (x) { return x[1] === n; })[0]; var i = h('i', '', s[0]); i.title = n; r.appendChild(i); });
+      j.seq.forEach(function (n) { r.appendChild(h('i', '', n)); });
       r.addEventListener('click', function () { perform(j); });
       c.appendChild(t); c.appendChild(h('p', '', j.desc + ' · ' + j.cost + ' chakra')); c.appendChild(r);
       if (learned[j.id]) c.classList.add('learned');
@@ -154,7 +153,7 @@
 
     function render() {
       seqEl.innerHTML = '';
-      seq.forEach(function (n) { var s = SEALS.filter(function (x) { return x[1] === n; })[0]; var i = h('i', '', s[0]); i.title = n; seqEl.appendChild(i); });
+      seq.forEach(function (n) { seqEl.appendChild(h('i', '', n)); });
     }
     function weave(name, btn) {
       if (chakra < 3) { log('Out of chakra. Rest a moment (or eat some ramen).', 'err'); return; }
@@ -188,7 +187,7 @@
       setChakra(chakra - j.cost);
       var c = centre(board);
       smoke(c.x, c.y);
-      log('<b>' + j.jp + '</b> ' + j.name + '!');
+      log('<b>' + j.name + '!</b>');
       EFFECTS[j.id](c);
       if (!learned[j.id]) {
         learned[j.id] = 1;
@@ -196,7 +195,7 @@
         var card = $('.jutsu-card[data-jutsu="' + j.id + '"]', list); if (card) card.classList.add('learned');
         var n = Object.keys(learned).length;
         log('Technique learned. ' + n + ' of ' + JUTSU.length + ' mastered.');
-        if (n === JUTSU.length) { toast('免許皆伝', 'All techniques mastered. You are hired... I mean, I\'m hireable.'); }
+        if (n === JUTSU.length) { toast('', 'All techniques mastered. You are hired... I mean, I\'m hireable.'); }
       }
       seq = []; setTimeout(render, 600);
     }
@@ -240,7 +239,7 @@
       },
       fire: function (c) {
         setTheme('ember');
-        if (FX.onomatopoeia) FX.onomatopoeia('ゴォォ!', c.x, c.y - 60);
+        if (FX.onomatopoeia) FX.onomatopoeia('WHOOSH!', c.x, c.y - 60);
         if (FX.shockwave) FX.shockwave(c.x, c.y, { size: 520 });
         log('Fire Style! Theme set to Fire Style.');
       }
@@ -289,9 +288,9 @@
       var on = !card.classList.contains('accepted');
       card.classList.toggle('accepted', on); b.setAttribute('aria-pressed', String(on));
       b.textContent = on ? 'Mission complete ✓' : 'Accept mission';
-      if (on) { var c = centre(card); hit('完了!', c.x, c.y, card); }
+      if (on) { var c = centre(card); hit('DONE!', c.x, c.y, card); }
       var done = $$('.work.accepted').length, all = $$('.work').length;
-      if (on && done === all) toast('任務', 'All ' + all + ' missions complete. Promoted to Architect rank.');
+      if (on && done === all) toast('', 'All ' + all + ' missions complete. Promoted to Architect rank.');
     });
     card.appendChild(b);
   });
@@ -304,7 +303,7 @@
     typed = (typed + e.key.toLowerCase()).slice(-12);
     if (/ramen$/.test(typed)) {
       typed = '';
-      toast('ラーメン', 'Ramen break! Chakra fully restored.');
+      toast('🍜', 'Ramen break! Chakra fully restored.');
       var lab = document.getElementById('jutsu'); if (lab) lab.dispatchEvent(new Event('chakra:restore'));
       if (RM()) return;
       for (var i = 0; i < 18; i++) {

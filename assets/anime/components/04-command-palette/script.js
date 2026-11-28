@@ -216,7 +216,7 @@
       var secs = sections(q), html = '', n = 0, items = [];
       secs.forEach(function (s, gi) {
         var gid = prefix ? prefix + '-g' + gi : '';
-        var jp = s.name === 'Recent' ? '最近' : groupsJp[s.name];
+        var jp = s.name === 'Recent' ? '' : groupsJp[s.name];
         html += '<div class="cmdk-group" role="group"' + (gid ? ' aria-labelledby="' + gid + '"' : '') + '>' +
           '<div class="cmdk-group__label"' + (gid ? ' id="' + gid + '"' : '') + ' role="presentation">' + esc(s.name) +
           (jp ? ' <span lang="ja" aria-hidden="true">' + esc(jp) + '</span>' : '') + '</div>';

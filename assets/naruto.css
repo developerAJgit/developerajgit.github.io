@@ -8,34 +8,37 @@
 
 /* ---------- Tokens: Leaf Shinobi (default) ---------- */
 :root[data-theme="leaf"] {
-  --bg: #0c0a10;
-  --bg-2: #1d1220;
-  --surface: rgba(255, 170, 90, .055);
-  --surface-2: rgba(255, 170, 90, .105);
-  --surface-solid: #191118;
-  --ink: #fff6ec;
-  --ink-2: #ecd5bf;
-  --muted: #b39a86;
-  --line: rgba(255, 170, 90, .2);
-  --accent: #ff7a1a;
+  /* Burnt-orange chakra glass (sampled from the Jutsu Lab board) */
+  --bg: #1c100b;
+  --bg-2: #3a1d12;
+  --surface: rgba(255, 128, 50, .10);
+  --surface-2: rgba(255, 140, 60, .19);
+  --surface-solid: #2b170f;
+  --ink: #fff4e8;
+  --ink-2: #f1d4ba;
+  --muted: #c79f82;
+  --line: rgba(255, 160, 90, .26);
+  --accent: #ff8a3d;
   --accent-2: #3b82ff;
   --accent-3: #ffd23f;
-  --accent-ink: #1d0a00;
-  --accent-soft: rgba(255, 122, 26, .15);
-  --accent-text: #ff8f3d;
-  --grad: linear-gradient(100deg, #ffd23f 0%, #ff7a1a 48%, #ff4d1a 72%, #3b82ff 100%);
-  --aura-1: #ff6a00; --aura-2: #1f4fd8; --aura-3: #ffb400;
-  --stars: .55;
+  --accent-ink: #2a0f00;
+  --accent-soft: rgba(255, 138, 61, .17);
+  --accent-text: #ffa060;
+  --grad: linear-gradient(100deg, #ffd23f 0%, #ff8a3d 45%, #ff5a1f 70%, #3b82ff 100%);
+  --aura-1: #ff6a00; --aura-2: #8a2c0c; --aura-3: #ffb400;
+  --stars: .35;
   --particle: 255, 150, 60;
-  --shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 24px 60px -30px rgba(0, 0, 0, .85);
+  --shadow: inset 0 1px 0 rgba(255, 220, 190, .12), 0 24px 60px -30px rgba(0, 0, 0, .85);
   --stroke: rgba(255, 240, 225, .9);
   --cel: #3b82ff;
   --tone: rgba(255, 170, 90, .16);
   --speed: rgba(255, 210, 160, .1);
   --sfx: #ffd23f;
-  --glow: 255, 122, 26;
+  --glow: 255, 138, 61;
   color-scheme: dark;
 }
+:root[data-theme="leaf"] .sky { background: radial-gradient(120% 80% at 50% -10%, #5a2a14, #2a150d 45%, var(--bg) 80%); }
+:root[data-theme="leaf"] .aurora { opacity: .55; }
 :root[data-theme="manga"] {
   --bg: #f4f1ea; --bg-2: #e9e4d8;
   --surface: rgba(255, 255, 255, .55); --surface-2: rgba(255, 255, 255, .88); --surface-solid: #fffdf7;
@@ -66,17 +69,21 @@
   html.shinobi-cursor :is(input, textarea) { cursor: text; }
 }
 
-/* ---------- Headband plate brand mark ---------- */
+/* ---------- Brand mark: 3D chakra tile (same language as the primary buttons) ---------- */
+.brand { perspective: 400px; }
 .brand .mark.plate {
-  width: 56px; height: 34px; border-radius: 7px; color: #2b3240;
-  background: var(--plate);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, .25), 0 0 0 3px var(--cloth), 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
-  font: 700 14px/1 var(--display); letter-spacing: .12em; text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
-  transition: transform .3s var(--ease);
+  position: relative; width: 42px; height: 42px; border-radius: 12px; overflow: hidden;
+  color: #2a0f00; font: 700 16px/1 var(--display); letter-spacing: .04em;
+  background: linear-gradient(150deg, #ffd23f 0%, #ff8a3d 45%, #e2531a 100%);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .45), 0 -1px 0 rgba(120, 40, 0, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 0 rgba(140, 50, 0, .35), 0 4px 0 #8a3510, 0 10px 22px -6px rgba(255, 122, 26, .65);
+  transform: rotateX(14deg) rotateY(-12deg); transition: transform .35s var(--ease);
 }
-.brand .mark.plate::before, .brand .mark.plate::after { content: ""; position: absolute; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #5d6676; transform: translateY(-50%); box-shadow: 0 7px 0 #5d6676, 0 -7px 0 #5d6676; }
-.brand .mark.plate::before { left: 5px; } .brand .mark.plate::after { right: 5px; }
-.brand:hover .mark.plate { transform: rotate(-4deg) scale(1.05); }
+.brand .mark.plate::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent 0 75%, rgba(255, 255, 255, .5) 85%, transparent 95%); animation: mark-sheen 5s linear infinite; }
+.brand .mark.plate::after { content: none; }
+@keyframes mark-sheen { to { transform: rotate(360deg); } }
+.brand:hover .mark.plate { transform: rotateX(0) rotateY(0) translateY(-2px); }
+.brand .mark.plate { isolation: isolate; }
 
 /* Command palette trigger in the nav */
 .scroll-btn { width: auto; padding: 0 12px; gap: 8px; display: inline-flex; align-items: center; font: 500 13px/1 var(--sans); }
@@ -87,7 +94,7 @@
 .hero-kanji { font-size: clamp(150px, 22vw, 300px); opacity: .08; }
 .eyebrow .seal-dot { font: 400 15px/1 var(--brush); color: var(--accent); }
 .nindo { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font: 500 15px/1.4 var(--sans); color: var(--ink-2); }
-.nindo b { font: 400 22px/1 var(--brush); color: var(--accent); letter-spacing: .1em; }
+.nindo b { font: 400 20px/1 var(--sans); color: var(--accent); }
 .nindo em { font-style: normal; color: var(--ink); }
 
 /* Swirl behind the MVP card (replaces the speed ring) */
@@ -135,9 +142,9 @@
 
 /* ---------- Missions: hanko stamp on hover ---------- */
 .work { overflow: hidden; }
-.work::before { content: "任務"; position: absolute; right: 56px; top: 14px; z-index: 1; padding: 5px 6px; writing-mode: vertical-rl; font: 400 15px/1 var(--brush); color: #e23a2b; border: 2px solid #e23a2b; border-radius: 6px; opacity: 0; transform: scale(1.8) rotate(-14deg); transition: opacity .25s, transform .35s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
+.work::before { content: "MISSION"; position: absolute; right: 58px; top: 18px; z-index: 1; padding: 5px 7px; font: 400 13px/1 var(--impact); letter-spacing: .06em; color: #e23a2b; border: 2px solid #e23a2b; border-radius: 6px; opacity: 0; transform: scale(1.8) rotate(-14deg); transition: opacity .25s, transform .35s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
 .work:hover::before, .work:focus-within::before, .work.accepted::before { opacity: .85; transform: scale(1) rotate(-14deg); }
-.work.accepted::before { content: "完了"; }
+.work.accepted::before { content: "COMPLETE"; }
 .work .accept { margin-top: 14px; align-self: flex-start; font: 600 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; min-height: 36px; }
 .work .accept:hover { border-color: var(--accent); color: var(--ink); }
 .work .accept[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
@@ -152,12 +159,13 @@
 .chakra-row output { min-width: 3ch; text-align: right; color: var(--ink); }
 .seals { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
 .seal { position: relative; display: grid; place-items: center; gap: 4px; aspect-ratio: 1; min-height: 64px; padding: 6px 2px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--surface-2), var(--surface)); color: var(--ink); cursor: pointer; transition: transform .15s var(--ease), border-color .2s, box-shadow .2s; }
-.seal b { font: 400 clamp(22px, 3vw, 30px)/1 var(--brush); color: var(--accent); }
-.seal span { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.seal b { position: absolute; top: 7px; left: 9px; font: 400 14px/1 var(--brush); color: var(--accent); opacity: .55; }
+.seal span { font: 700 clamp(13px, 1.5vw, 16px)/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.seal svg { width: 26px; height: 26px; color: var(--accent); filter: drop-shadow(1px 2px 0 var(--extrude)); }
 .seal kbd { position: absolute; top: 5px; right: 6px; font: 500 9.5px/1 var(--mono); color: var(--muted); opacity: .7; }
 .seal:hover { border-color: var(--accent); box-shadow: 0 0 18px -6px var(--accent); transform: translateY(-2px); }
 .seal:active, .seal.hit { transform: scale(.92); border-color: var(--accent); background: var(--accent-soft); }
-.seq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; margin: 18px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); font: 400 22px/1 var(--brush); color: var(--accent); }
+.seq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; margin: 18px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); font: 700 15px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
 .seq:empty::before { content: attr(data-empty); font: 400 14px/1.3 var(--sans); color: var(--muted); }
 .seq i { font-style: normal; animation: seq-pop .3s cubic-bezier(.2, 1.6, .4, 1); }
 .seq i + i::before { content: "›"; margin-right: 8px; font: 400 16px/1 var(--sans); color: var(--muted); }
@@ -170,10 +178,10 @@
 .jutsu-card h4 small { font: 400 16px/1 var(--brush); color: var(--accent); }
 .jutsu-card p { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); }
 .jutsu-card .recipe { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
-.jutsu-card .recipe i { font: 400 15px/1 var(--brush); font-style: normal; padding: 5px 7px; border-radius: 7px; background: color-mix(in srgb, var(--bg) 45%, transparent); border: 1px solid var(--line); color: var(--ink); }
+.jutsu-card .recipe i { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; font-style: normal; padding: 5px 7px; border-radius: 7px; background: color-mix(in srgb, var(--bg) 45%, transparent); border: 1px solid var(--line); color: var(--ink); }
 .jutsu-card .recipe:hover i { border-color: var(--accent); }
 .jutsu-card.learned { border-color: var(--accent); box-shadow: 0 0 22px -10px var(--accent); }
-.jutsu-card.learned::after { content: "習得"; position: absolute; top: 10px; right: 12px; font: 400 13px/1 var(--brush); color: #e23a2b; border: 2px solid #e23a2b; border-radius: 5px; padding: 3px 4px; transform: rotate(-10deg); }
+.jutsu-card.learned::after { content: "LEARNED"; position: absolute; top: 10px; right: 12px; font: 400 11px/1 var(--impact); letter-spacing: .05em; color: #e23a2b; border: 2px solid #e23a2b; border-radius: 5px; padding: 3px 4px; transform: rotate(-10deg); }
 .jutsu-log { margin-top: 14px; padding: 12px 14px; min-height: 104px; max-height: 150px; overflow: auto; border-radius: 12px; background: color-mix(in srgb, #000 55%, transparent); border: 1px solid var(--line); font: 400 12.5px/1.6 var(--mono); color: #cfe3ff; }
 .jutsu-log p { margin: 0; }
 .jutsu-log p b { color: var(--accent-3); font-weight: 500; }
@@ -186,7 +194,7 @@
 .smoke i { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #d9dbe2 55%, rgba(200, 204, 214, 0) 72%); opacity: .95; animation: puff .9s ease-out forwards; }
 @keyframes puff { from { transform: translate(0, 0) scale(.3); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1.7); opacity: 0; } }
 .clone { position: fixed; z-index: 9988; pointer-events: none; display: grid; place-items: center; width: 74px; height: 46px; border-radius: 9px; color: #2b3240; font: 700 18px/1 var(--display); letter-spacing: .12em;
-  background: var(--plate); box-shadow: inset 0 1px 0 #fff, 0 0 0 4px var(--cloth), 0 12px 30px -10px rgba(0, 0, 0, .7);
+  color: #2a0f00; background: linear-gradient(150deg, #ffd23f 0%, #ff8a3d 45%, #e2531a 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 5px 0 #8a3510, 0 16px 30px -10px rgba(0, 0, 0, .7);
   transition: transform .8s cubic-bezier(.2, .9, .2, 1), opacity .5s; }
 .sub-log { display: inline-block; padding: 0 .3em; border-radius: 10px; background: repeating-linear-gradient(90deg, #8a5a32 0 10px, #7a4d29 10px 13px); color: #f9e7cf; font-family: var(--display); }
 
@@ -195,7 +203,7 @@
   background: color-mix(in srgb, var(--surface-solid) 92%, transparent); border: 1px solid var(--accent); color: var(--ink); font: 500 14.5px/1.4 var(--sans); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .7);
   transition: transform .35s var(--ease), opacity .35s; pointer-events: none; text-align: center; }
 .ninja-toast.on { transform: translate(-50%, 0); opacity: 1; }
-.ninja-toast b { font: 400 17px/1 var(--brush); color: var(--accent); margin-right: 8px; }
+.ninja-toast b { font: 400 17px/1 var(--sans); color: var(--accent); margin-right: 8px; }
 
 /* Shuriken throw on click */
 .shuriken { position: fixed; z-index: 9987; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none;
@@ -229,3 +237,11 @@ footer.nxt { width: min(1140px, 100% - 32px); margin: 40px auto 30px; }
 html[data-motion="reduce"] :is(.swirl, .section::after) { animation: none; }
 html[data-motion="reduce"] .reveal { opacity: 1; transform: none; filter: none; }
 html[data-motion="reduce"] .section-head.reveal { clip-path: none; }
+
+/* Section numbers: 3D chip, no kanji */
+.num::before { content: none !important; }
+.section-head h2::after { content: none !important; }
+.section-head .num { font: 700 15px/1 var(--display); color: var(--accent-ink); padding: 9px 11px; border: 0; border-radius: 10px;
+  background: linear-gradient(150deg, #ffd23f, #ff8a3d 50%, #e2531a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 4px 0 #8a3510, 0 10px 18px -8px rgba(255, 122, 26, .6);
+  transform: perspective(300px) rotateX(12deg) rotateY(-10deg); }
+.nxt-stamp__jp { font-family: var(--impact) !important; letter-spacing: .08em; }

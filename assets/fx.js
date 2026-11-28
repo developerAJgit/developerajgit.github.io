@@ -8,12 +8,12 @@
 
   /* ---------- Themes ---------- */
   var THEMES = [
-    { id: 'leaf', name: 'Leaf Shinobi', jp: '忍', dots: ['#ff7a1a', '#ffd23f', '#3b82ff'] },
-    { id: 'midnight', name: 'Midnight Chakra', jp: '夜', dots: ['#4cc9ff', '#8b5cf6', '#f5b544'] },
-    { id: 'ember', name: 'Fire Style', jp: '炎', dots: ['#ffd166', '#ff8a3d', '#ff3d6e'] },
-    { id: 'jade', name: 'Wind Style', jp: '風', dots: ['#9ff7f5', '#00e6c3', '#38bdf8'] },
-    { id: 'sakura', name: 'Sakura Dawn', jp: '桜', dots: ['#d6336c', '#7c3aed', '#d97706'] },
-    { id: 'manga', name: 'Manga Ink', jp: '漫', dots: ['#121212', '#c1121f', '#e09f00'] }
+    { id: 'leaf', name: 'Leaf Shinobi', dots: ['#ff7a1a', '#ffd23f', '#3b82ff'] },
+    { id: 'midnight', name: 'Midnight Chakra', dots: ['#4cc9ff', '#8b5cf6', '#f5b544'] },
+    { id: 'ember', name: 'Fire Style', dots: ['#ffd166', '#ff8a3d', '#ff3d6e'] },
+    { id: 'jade', name: 'Wind Style', dots: ['#9ff7f5', '#00e6c3', '#38bdf8'] },
+    { id: 'sakura', name: 'Sakura Dawn', dots: ['#d6336c', '#7c3aed', '#d97706'] },
+    { id: 'manga', name: 'Manga Ink', dots: ['#121212', '#c1121f', '#e09f00'] }
   ];
   var current = function () { return root.getAttribute('data-theme') || 'leaf'; };
   var meta = document.querySelector('meta[name="theme-color"]');
@@ -39,8 +39,7 @@
       var sw = document.createElement('span'); sw.className = 'sw';
       t.dots.forEach(function (c) { var i = document.createElement('i'); i.style.background = c; sw.appendChild(i); });
       var nm = document.createElement('span'); nm.textContent = t.name;
-      var jp = document.createElement('small'); jp.setAttribute('lang', 'ja'); jp.textContent = t.jp;
-      b.appendChild(sw); b.appendChild(nm); b.appendChild(jp);
+      b.appendChild(sw); b.appendChild(nm);
       b.addEventListener('click', function () { setTheme(t.id, true); close(); btn.focus(); });
       menu.appendChild(b); opts.push(b);
     });
