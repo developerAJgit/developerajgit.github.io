@@ -7,13 +7,21 @@
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Themes ---------- */
-  var THEMES = [
+  var ANIME = root.getAttribute('data-mode') === 'dojo';
+  var THEMES = ANIME ? [
     { id: 'leaf', name: 'Leaf Shinobi', dots: ['#ff7a1a', '#ffd23f', '#3b82ff'] },
     { id: 'midnight', name: 'Midnight Chakra', dots: ['#4cc9ff', '#8b5cf6', '#f5b544'] },
     { id: 'ember', name: 'Fire Style', dots: ['#ffd166', '#ff8a3d', '#ff3d6e'] },
     { id: 'jade', name: 'Wind Style', dots: ['#9ff7f5', '#00e6c3', '#38bdf8'] },
     { id: 'sakura', name: 'Sakura Dawn', dots: ['#d6336c', '#7c3aed', '#d97706'] },
     { id: 'manga', name: 'Manga Ink', dots: ['#121212', '#c1121f', '#e09f00'] }
+  ] : [
+    { id: 'leaf', name: 'Dusk Orange', dots: ['#ff7a1a', '#ffd23f', '#3b82ff'] },
+    { id: 'midnight', name: 'Midnight', dots: ['#4cc9ff', '#8b5cf6', '#f5b544'] },
+    { id: 'ember', name: 'Ember', dots: ['#ffd166', '#ff8a3d', '#ff3d6e'] },
+    { id: 'jade', name: 'Jade', dots: ['#9ff7f5', '#00e6c3', '#38bdf8'] },
+    { id: 'sakura', name: 'Dawn', dots: ['#d6336c', '#7c3aed', '#d97706'] },
+    { id: 'manga', name: 'Ink', dots: ['#121212', '#c1121f', '#e09f00'] }
   ];
   var current = function () { return root.getAttribute('data-theme') || 'leaf'; };
   var meta = document.querySelector('meta[name="theme-color"]');
@@ -60,7 +68,8 @@
   /* ---------- Sky particles: sparks, embers, fireflies or sakura petals ---------- */
   var sky = null;
   var canvas = document.getElementById('fx');
-  if (canvas && canvas.getContext && !RM) {
+  // Particles drift across text, so they only run in Dojo mode
+  if (canvas && canvas.getContext && !RM && root.getAttribute('data-mode') === 'dojo') {
     var ctx = canvas.getContext('2d'), W = 0, H = 0, parts = [], rgb = '120,210,255', kind = 'spark', raf = 0;
     var resize = function () {
       var dpr = Math.min(2, window.devicePixelRatio || 1);

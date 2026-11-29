@@ -313,6 +313,9 @@
         case 'link':
           if (c.href) window.open(c.href, '_blank', 'noopener');
           break;
+        case 'mode':
+          document.dispatchEvent(new CustomEvent('site:mode'));
+          break;
         case 'download':
           if (c.href) {
             var a = document.createElement('a');

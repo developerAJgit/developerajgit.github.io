@@ -86,8 +86,8 @@
     }, { passive: true });
   }
 
-  /* ---------- Tilt + glare on glass cards ---------- */
-  if (!FINE) return;
+  /* ---------- Tilt + glare on glass cards (Dojo mode only) ---------- */
+  if (!FINE || root.getAttribute('data-mode') !== 'dojo') return;
   var SEL = '.card:not(.jutsu-board), .principles li, .contact-card, .scroll-card, .stats > div, .cred-summary > div, .impact > div, .jutsu-card';
   function attach(el) {
     if (el.__tilt || el.closest('.pg, .stat')) return;

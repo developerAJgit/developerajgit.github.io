@@ -21,11 +21,27 @@ The site is hand-built static HTML, CSS and JavaScript, with no framework and no
 | `assets/powerfx.js` | A small Power Fx interpreter used by the Canvas Apps playground |
 | `assets/playground/` | One module per playground tab: `architect`, `flow`, `canvas`, `codeapps`, `agent`, `sharepoint`, `dataverse`, `apis`, `alm`. `core.js` holds shared helpers and `boot.js` builds the tabs |
 | `assets/playground.css` | Playground styles |
-| `assets/naruto.css`, `assets/naruto.js` | Shinobi layer: Leaf Shinobi theme (default), headband plate mark, swirl, kunai cursor, shuriken clicks, chakra-spiral charge button, Jutsu Lab (hand seals), mission stamps, ramen easter egg |
+| `assets/dojo.css`, `assets/dojo.js` | Professional view: Dusk Orange theme tokens, At a glance, case study and credential styles, theme sync and toasts |
+| `anime.html`, `assets/anime-mode.css`, `assets/anime-mode.js` | Anime mode: the original anime site (Leaf Shinobi theme, intro, Shinobi profile, Jutsu Lab, missions, chakra spiral, shuriken, ramen easter egg) |
+| `assets/trophy3d.js`, `assets/img/trophy/` | 3D MVP trophy (WebGL), textured with artwork extracted from a photo of the award |
+| `assets/vendor/three-r128.min.js` | Self-hosted three.js r128 (MIT), loaded only when the trophy scrolls into view |
+| `assets/Ajay-Kumar-Gannamaneni-CV.pdf`, `cv.html` | Downloadable CV; `cv.html` is the print source for the PDF |
 | `assets/depth.css`, `assets/depth.js` | 3D layer: hero parallax scene (pointer, or gyro on Android), extruded headings, flip-able holographic MVP card with an orbiting seal ring, tilt + glare on cards, 3D scroll reveals, pressable 3D keys |
 | `assets/anime/` | Pieces copied from the `UI/` kit: `core/` (tokens, base, `AnimeUI`), `fx/impact.*`, and components 01 eyecatch preloader, 04 command palette, 17 status window, 25 next-episode footer |
 
 To add a playground tab, create a module that calls `PG.register({ id, order, group, short, name, color, icon, init })`, then include it before `boot.js` in `index.html`.
+
+## Professional view and Anime mode
+
+`index.html` is the professional view (the default). `anime.html` is Anime mode: the original anime site, kept as it was, with `assets/anime-mode.css` and `assets/anime-mode.js`. The **Anime** switch in the nav, the Ctrl/⌘ K menu, or typing `anime` anywhere moves between the two pages. The choice is stored in `localStorage` under `mode`, so a returning visitor who chose Anime mode lands on `anime.html` (add `?pro` to the URL to force the professional view). `anime.html` is marked `noindex` so search engines only list the professional page. The switch styles are shared in `assets/mode-switch.css`.
+
+## Content-Security-Policy
+
+`index.html` and `anime.html` each set a CSP in a `<meta>` tag (GitHub Pages can't send headers). Each page's theme-init inline script is allowed by its SHA-256 hash, so if you edit that script, recompute the hash (swap the filename below) and update that page's `script-src` value:
+
+```sh
+python3 -c "import re,hashlib,base64;s=open('index.html').read();m=re.search(r'<script>(.*?)</script>',s,re.S);print('sha256-'+base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode())"
+```
 
 ## Updating the MVP count
 

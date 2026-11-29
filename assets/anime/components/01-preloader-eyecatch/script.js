@@ -124,7 +124,8 @@
 
     /* First visit this session → play now. Otherwise remove the overlay. */
     var seen = once && store(function (s) { return s.getItem(key) === '1'; });
-    if (auto && !A.reducedMotion() && !seen) {
+    var dojo = document.documentElement.getAttribute('data-mode') === 'dojo'; // the intro belongs to Dojo mode only
+    if (auto && dojo && !A.reducedMotion() && !seen) {
       if (once) store(function (s) { s.setItem(key, '1'); });
       play();
     } else {

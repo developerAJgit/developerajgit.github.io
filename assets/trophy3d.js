@@ -1,4 +1,4 @@
-/* 3D MVP trophy · WebGL (three.js r128, global THREE)
+/* 3D MVP trophy · WebGL (three.js r128, self-hosted in assets/vendor, lazy-loaded)
    A modelled take on the award: dark glass prism with a blue light edge,
    silver MVP diamond, "Most Valuable Professional" etching, and the two
    stacked year discs. Drag to spin; it idles with a slow turn.
@@ -6,7 +6,24 @@
 (function () {
   'use strict';
   var host = document.querySelector('[data-trophy]');
-  if (!host || !window.THREE) return;
+  if (!host) return;
+  // three.js (~600 KB, self-hosted) loads only when the trophy is about to scroll into view
+  var started = false;
+  function load() {
+    if (started) return; started = true;
+    if (window.THREE) { init(); return; }
+    var s = document.createElement('script');
+    s.src = 'assets/vendor/three-r128.min.js'; s.async = true;
+    s.onload = init;
+    document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '300px' });
+    io.observe(host.closest('.mvp-photo') || host); // host itself is display:none until 3D is ready
+  } else load();
+
+  function init() {
+  if (!window.THREE) return;
   var T = window.THREE;
   var root = document.documentElement;
   var RM = function () { return (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || root.getAttribute('data-motion') === 'reduce'; };
@@ -173,4 +190,5 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
   document.addEventListener('anime:motion', start);
   render(); start();
+  }
 })();

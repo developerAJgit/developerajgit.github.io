@@ -1,0 +1,15 @@
+/* Anime mode switch: shared by index.html (professional) and anime.html (anime mode) */
+.mode-btn { width: auto; padding: 0 8px 0 12px; gap: 8px; display: inline-flex; align-items: center; font: 600 13px/1 var(--sans); cursor: pointer; }
+.mode-track { position: relative; width: 38px; height: 22px; border-radius: 99px; flex: none; background: color-mix(in srgb, var(--ink) 18%, transparent); border: 1px solid var(--line); transition: background .25s; }
+.mode-track i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; color: #2a0f00; background: #f3e6da; box-shadow: 0 1px 3px rgba(0, 0, 0, .45); transition: transform .25s var(--ease), background .25s; }
+.mode-btn[aria-checked="true"] { border-color: var(--accent); color: var(--ink); }
+.mode-btn[aria-checked="true"] .mode-track { background: linear-gradient(90deg, #ffd23f, #ff8a3d 60%, #e2531a); border-color: transparent; }
+.mode-btn[aria-checked="true"] .mode-track i { transform: translateX(16px) rotate(180deg); background: #fff; }
+.mode-btn:hover .mode-track { border-color: var(--accent); }
+html.mode-switching body { transition: opacity .25s; opacity: .55; }
+@media (max-width: 720px) { .mode-btn .mode-label { display: none; } .mode-btn { padding: 0 8px; } }
+
+
+/* Nav: keep the command button compact when space is tight */
+.scroll-btn span, .mode-btn .mode-label { white-space: nowrap; }
+@media (max-width: 1400px) { .scroll-btn span { display: none; } }
