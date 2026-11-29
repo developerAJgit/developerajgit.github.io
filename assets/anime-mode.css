@@ -1,12 +1,12 @@
 /* =====================================================================
    Shinobi layer · 忍
-   Naruto-inspired theme on top of styles.css and the Anime UI kit:
+   Ninja-inspired theme on top of styles.css and the Anime UI kit:
    orange + black + chakra blue, swirl motifs, headband plate, scrolls,
    hand seals, leaves and shuriken. Original art only (no characters,
    logos or official symbols).
    ===================================================================== */
 
-/* ---------- Tokens: Leaf Shinobi (default) ---------- */
+/* ---------- Tokens: Autumn Shinobi (default) ---------- */
 :root[data-theme="leaf"] {
   /* Burnt-orange chakra glass (sampled from the Jutsu Lab board) */
   --bg: #1c100b;
@@ -143,11 +143,7 @@
 /* ---------- Missions: hanko stamp on hover ---------- */
 .work { overflow: hidden; }
 .work::before { content: "MISSION"; position: absolute; right: 58px; top: 18px; z-index: 1; padding: 5px 7px; font: 400 13px/1 var(--impact); letter-spacing: .06em; color: #e23a2b; border: 2px solid #e23a2b; border-radius: 6px; opacity: 0; transform: scale(1.8) rotate(-14deg); transition: opacity .25s, transform .35s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
-.work:hover::before, .work:focus-within::before, .work.accepted::before { opacity: .85; transform: scale(1) rotate(-14deg); }
-.work.accepted::before { content: "COMPLETE"; }
-.work .accept { margin-top: 14px; align-self: flex-start; font: 600 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; min-height: 36px; }
-.work .accept:hover { border-color: var(--accent); color: var(--ink); }
-.work .accept[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.work:hover::before, .work:focus-within::before { opacity: .85; transform: scale(1) rotate(-14deg); }
 .rank { font-family: var(--impact); }
 
 /* ---------- Jutsu Lab ---------- */
@@ -245,3 +241,8 @@ html[data-motion="reduce"] .section-head.reveal { clip-path: none; }
   background: linear-gradient(150deg, #ffd23f, #ff8a3d 50%, #e2531a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 4px 0 #8a3510, 0 10px 18px -8px rgba(255, 122, 26, .6);
   transform: perspective(300px) rotateX(12deg) rotateY(-10deg); }
 .nxt-stamp__jp { font-family: var(--impact) !important; letter-spacing: .08em; }
+
+/* ---------- Profile: skills listed with evidence only (no self-assigned grades, no radar) ---------- */
+#profile .stat__main { grid-template-columns: minmax(0, 1fr); }
+#profile .stat__skill { --c: var(--accent); grid-template-columns: minmax(0, 1fr); padding-left: 18px; }
+#profile .stat__skill-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }

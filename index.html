@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T6iAKdOzCBS6XNtB5OaQ1qLzmhanMrcD1tJwLOIlLeM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QzFNjsYbXNJm6QTD7NTfuoAvvnDb9L3QEB2H+6o/OtM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Ajay Kumar Gannamaneni · Microsoft MVP & Power Platform Architect</title>
   <meta name="description" content="Ajay Kumar Gannamaneni is a Microsoft MVP for Power Apps and a Power Platform Architect who designs enterprise apps, automation, integrations and AI agents on Power Platform, Dataverse and Azure.">
@@ -31,14 +31,13 @@
   <link rel="stylesheet" href="assets/depth.css">
   <script>
     (function () {
-      var t = null, m = null;
-      try { t = localStorage.getItem('theme'); m = localStorage.getItem('mode'); } catch (e) {}
+      var t = null;
+      try { t = localStorage.getItem('theme'); localStorage.removeItem('mode'); } catch (e) {}
       if (t === 'dark') t = 'midnight';
       if (t === 'light') t = 'sakura';
       if (['leaf', 'midnight', 'ember', 'jade', 'sakura', 'manga'].indexOf(t) < 0) t = 'leaf';
       document.documentElement.setAttribute('data-theme', t);
       document.documentElement.setAttribute('data-mode', 'pro');
-      if (m === 'dojo' && !/[?&]pro\b/.test(location.search)) location.replace('anime.html' + location.hash);
     })();
   </script>
   <script src="assets/anime/core/anime-core.js"></script>
@@ -683,7 +682,7 @@
       <li data-id="t-jade" data-group="Theme" data-do="theme" data-value="jade" data-keywords="dark teal green" data-shortcut="Alt+Shift+4">Jade theme</li>
       <li data-id="t-sakura" data-group="Theme" data-do="theme" data-value="sakura" data-keywords="light pink" data-shortcut="Alt+Shift+5">Dawn theme</li>
       <li data-id="t-manga" data-group="Theme" data-do="theme" data-value="manga" data-keywords="light paper ink" data-shortcut="Alt+Shift+6">Ink theme</li>
-      <li data-id="mode" data-group="Preferences" data-do="mode" data-keywords="ninja fun games dojo naruto">Toggle anime mode</li>
+      <li data-id="mode" data-group="Preferences" data-do="mode" data-keywords="ninja fun games dojo">Toggle anime mode</li>
       <li data-id="motion" data-group="Preferences" data-do="motion" data-keywords="animation accessibility" data-shortcut="Alt+M">Toggle reduced motion</li>
       <li data-id="email" data-group="Contact" data-do="copy" data-value="iconajay9.8@gmail.com" data-keywords="mail clipboard" data-shortcut="Alt+C">Copy email address</li>
       <li data-id="linkedin" data-group="Contact" data-do="link" data-href="https://www.linkedin.com/in/developeraj/" data-keywords="social profile" data-shortcut="Alt+L">Open LinkedIn profile</li>

@@ -22,7 +22,7 @@ The site is hand-built static HTML, CSS and JavaScript, with no framework and no
 | `assets/playground/` | One module per playground tab: `architect`, `flow`, `canvas`, `codeapps`, `agent`, `sharepoint`, `dataverse`, `apis`, `alm`. `core.js` holds shared helpers and `boot.js` builds the tabs |
 | `assets/playground.css` | Playground styles |
 | `assets/dojo.css`, `assets/dojo.js` | Professional view: Dusk Orange theme tokens, At a glance, case study and credential styles, theme sync and toasts |
-| `anime.html`, `assets/anime-mode.css`, `assets/anime-mode.js` | Anime mode: the original anime site (Leaf Shinobi theme, intro, Shinobi profile, Jutsu Lab, missions, chakra spiral, shuriken, ramen easter egg) |
+| `anime.html`, `assets/anime-mode.css`, `assets/anime-mode.js` | Anime mode: the original anime site (Autumn Shinobi theme, intro, Shinobi profile, Jutsu Lab, missions, chakra spiral, shuriken, ramen easter egg) |
 | `assets/trophy3d.js`, `assets/img/trophy/` | 3D MVP trophy (WebGL), textured with artwork extracted from a photo of the award |
 | `assets/vendor/three-r128.min.js` | Self-hosted three.js r128 (MIT), loaded only when the trophy scrolls into view |
 | `assets/Ajay-Kumar-Gannamaneni-CV.pdf`, `cv.html` | Downloadable CV; `cv.html` is the print source for the PDF |
@@ -33,7 +33,7 @@ To add a playground tab, create a module that calls `PG.register({ id, order, gr
 
 ## Professional view and Anime mode
 
-`index.html` is the professional view (the default). `anime.html` is Anime mode: the original anime site, kept as it was, with `assets/anime-mode.css` and `assets/anime-mode.js`. The **Anime** switch in the nav, the Ctrl/⌘ K menu, or typing `anime` anywhere moves between the two pages. The choice is stored in `localStorage` under `mode`, so a returning visitor who chose Anime mode lands on `anime.html` (add `?pro` to the URL to force the professional view). `anime.html` is marked `noindex` so search engines only list the professional page. The switch styles are shared in `assets/mode-switch.css`.
+`index.html` is the professional view (the default). `anime.html` is Anime mode: the original anime site, kept as it was, with `assets/anime-mode.css` and `assets/anime-mode.js`. The **Anime** switch in the nav, the Ctrl/⌘ K menu, or typing `anime` anywhere moves between the two pages. The choice is never stored and the main link never redirects: every visit to `index.html` opens the professional view, even in a browser that tried Anime mode before. (Older versions stored `mode` in `localStorage`; `index.html` now deletes that key.) `anime.html` is marked `noindex` so search engines only list the professional page. The switch styles are shared in `assets/mode-switch.css`.
 
 ## Content-Security-Policy
 

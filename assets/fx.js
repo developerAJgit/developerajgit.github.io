@@ -9,7 +9,7 @@
   /* ---------- Themes ---------- */
   var ANIME = root.getAttribute('data-mode') === 'dojo';
   var THEMES = ANIME ? [
-    { id: 'leaf', name: 'Leaf Shinobi', dots: ['#ff7a1a', '#ffd23f', '#3b82ff'] },
+    { id: 'leaf', name: 'Autumn Shinobi', dots: ['#ff7a1a', '#ffd23f', '#3b82ff'] },
     { id: 'midnight', name: 'Midnight Chakra', dots: ['#4cc9ff', '#8b5cf6', '#f5b544'] },
     { id: 'ember', name: 'Fire Style', dots: ['#ffd166', '#ff8a3d', '#ff3d6e'] },
     { id: 'jade', name: 'Wind Style', dots: ['#9ff7f5', '#00e6c3', '#38bdf8'] },

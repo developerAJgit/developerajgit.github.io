@@ -1,6 +1,6 @@
 /* Shinobi layer · 忍
    Hand-seal Jutsu Lab, chakra spiral charge button, shuriken throws,
-   mission stamps, theme sync with the Anime UI kit, and a ramen easter egg.
+   theme sync with the Anime UI kit, and a ramen easter egg.
    Vanilla, no globals besides window.Shinobi. Respects reduced motion. */
 (function () {
   'use strict';
@@ -109,7 +109,7 @@
   ];
   var JUTSU = [
     { id: 'clone', name: 'Clone Deployment', jp: '分身', seq: ['Ram', 'Snake', 'Tiger'], cost: 20, desc: 'Clones the solution into Dev, Test and Prod.' },
-    { id: 'storm', name: 'Leaf Storm', jp: '木の葉', seq: ['Dragon', 'Hare'], cost: 10, desc: 'Back to the Leaf theme, with a gust of wind.' },
+    { id: 'storm', name: 'Autumn Gust', jp: '秋風', seq: ['Dragon', 'Hare'], cost: 10, desc: 'Back to the Autumn theme, with a gust of wind.' },
     { id: 'transform', name: 'Transformation', jp: '変化', seq: ['Dog', 'Boar', 'Ram'], cost: 15, desc: 'Transforms the whole site into another theme.' },
     { id: 'spiral', name: 'Chakra Spiral', jp: '螺旋', seq: ['Horse', 'Tiger'], cost: 30, desc: 'Fires a spinning ball of chakra.' },
     { id: 'summon', name: 'Summoning', jp: '口寄せ', seq: ['Boar', 'Dog', 'Bird', 'Monkey', 'Ram'], cost: 25, desc: 'Summons the command scroll (also Ctrl/⌘ K).' },
@@ -215,7 +215,7 @@
         });
         log('Solution package cloned → Dev ✓ Test ✓ Prod ✓ (managed, of course).');
       },
-      storm: function () { setTheme('leaf'); setTimeout(gust, 60); log('The leaves answer. Theme: Leaf Shinobi.'); },
+      storm: function () { setTheme('leaf'); setTimeout(gust, 60); log('The leaves answer. Theme: Autumn Shinobi.'); },
       transform: function () {
         var cur = root.getAttribute('data-theme'), opts = THEMES.filter(function (t) { return t !== cur; });
         var t = opts[(Math.random() * opts.length) | 0]; setTheme(t);
@@ -280,20 +280,6 @@
     var now = Date.now(); if (now - lastThrow < 120) return; lastThrow = now;
     shuriken(e.clientX, e.clientY);
   }, { passive: true });
-
-  /* ---------- Missions: accept / complete ---------- */
-  $$('.work').forEach(function (card) {
-    var b = h('button', 'accept', 'Accept mission'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () {
-      var on = !card.classList.contains('accepted');
-      card.classList.toggle('accepted', on); b.setAttribute('aria-pressed', String(on));
-      b.textContent = on ? 'Mission complete ✓' : 'Accept mission';
-      if (on) { var c = centre(card); hit('DONE!', c.x, c.y, card); }
-      var done = $$('.work.accepted').length, all = $$('.work').length;
-      if (on && done === all) toast('', 'All ' + all + ' missions complete. Promoted to Architect rank.');
-    });
-    card.appendChild(b);
-  });
 
   /* ---------- Ramen easter egg: type "ramen" anywhere ---------- */
   var typed = '';

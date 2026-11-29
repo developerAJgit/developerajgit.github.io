@@ -55,13 +55,14 @@
   }
 
   // Anime mode lives in anime.html (the original anime site); index.html is the professional view.
-  // Switch with the nav toggle, the Ctrl/Cmd K menu, or by typing "anime". The choice is remembered.
+  // Switch with the nav toggle, the Ctrl/Cmd K menu, or by typing "anime". The choice is not stored:
+  // the main link always opens the professional view, so a visitor who peeked at Anime mode once
+  // still lands on the professional page next time.
   var modeBtn = document.getElementById('mode');
   var isDojo = root.getAttribute('data-mode') === 'dojo';
   var switching = false;
   var toggleMode = function () {
     if (switching) return; switching = true;
-    try { localStorage.setItem('mode', isDojo ? 'pro' : 'dojo'); } catch (e) { /* storage unavailable */ }
     try { sessionStorage.removeItem('anime-ec-seen'); sessionStorage.setItem('mode-switched', '1'); } catch (e) { /* storage unavailable */ }
     if (modeBtn) modeBtn.setAttribute('aria-checked', String(!isDojo));
     root.classList.add('mode-switching');
