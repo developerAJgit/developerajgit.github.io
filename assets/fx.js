@@ -219,7 +219,7 @@
       var link = document.createElement('a');
       link.className = 'scroll-card glow-hover'; link.href = a.u; link.target = '_blank'; link.rel = 'noopener';
       var box = document.createElement('div'); box.className = 'img';
-      var img = document.createElement('img'); img.src = 'assets/img/covers/' + f[0] + '.jpg'; img.alt = ''; img.loading = 'lazy'; img.width = 560; img.height = 560;
+      var img = document.createElement('img'); img.src = 'assets/img/covers/' + f[0] + '.webp'; img.alt = ''; img.loading = 'lazy'; img.width = 560; img.height = 560;
       box.appendChild(img);
       var meta = document.createElement('div'); meta.className = 'meta';
       var sm = document.createElement('small'); sm.textContent = a.g[0] + ' · ' + new Date(a.d + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', year: 'numeric' });

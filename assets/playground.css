@@ -371,6 +371,7 @@ select.pg-input { cursor: pointer; }
 .ar-adr-d summary::-webkit-details-marker { display: none; }
 .ar-adr-d summary > span::before { content: "▸ "; color: var(--app-text); }
 .ar-adr-d[open] summary > span::before { content: "▾ "; }
+.ar-adr-tools { display: flex; justify-content: flex-end; padding: 0 14px 10px; }
 .ar-adr { max-height: 380px; white-space: pre-wrap; background: #1b1a22; margin: 0; }
 
 /* ===== SharePoint ===== */

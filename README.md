@@ -14,22 +14,23 @@ The site is hand-built static HTML, CSS and JavaScript, with no framework and no
 | `assets/main.js` | Navigation, reveal-on-scroll, article list, MVP figures |
 | `assets/fx.js` | Theme switcher, sky particles, cursor spotlight, card tilt, counters, featured article covers |
 | `brand.html`, `assets/brand.css`, `assets/brand.js` | Live UI brand kit: themes, colour, type, effects, components, motion, rules, tokens |
-| `assets/img/covers/` | Article cover art used in the Writing section |
+| `assets/img/covers/` | Article cover art used in the Writing section (WebP; `assets/img/og.jpg` stays JPEG for social previews) |
 | `assets/architecture.js` | Interactive reference architecture |
 | `assets/articles.js` | Index of LinkedIn articles (title, date, URL, topic) |
 | `assets/data/mvp.json` | MVP figures shown on the page (see below) |
 | `assets/powerfx.js` | A small Power Fx interpreter used by the Canvas Apps playground |
-| `assets/playground/` | One module per playground tab: `architect`, `flow`, `canvas`, `codeapps`, `agent`, `sharepoint`, `dataverse`, `apis`, `alm`. `core.js` holds shared helpers and `boot.js` builds the tabs |
+| `assets/playground/` | One module per playground tab: `architect`, `flow`, `canvas`, `codeapps`, `agent`, `sharepoint`, `dataverse`, `apis`, `alm`. `core.js` holds shared helpers and `boot.js` builds the tabs. `lazy.js` is the only one the pages include: it loads `powerfx.js` and the modules when the playground nears the viewport, the URL is `#play-…`, or "Ask my agent" is pressed |
 | `assets/playground.css` | Playground styles |
 | `assets/dojo.css`, `assets/dojo.js` | Professional view: Dusk Orange theme tokens, At a glance, case study and credential styles, theme sync and toasts |
 | `anime.html`, `assets/anime-mode.css`, `assets/anime-mode.js` | Anime mode: the original anime site (Autumn Shinobi theme, intro, Shinobi profile, Jutsu Lab, missions, chakra spiral, shuriken, ramen easter egg) |
 | `assets/trophy3d.js`, `assets/img/trophy/` | 3D MVP trophy (WebGL), textured with artwork extracted from a photo of the award |
-| `assets/vendor/three-r128.min.js` | Self-hosted three.js r128 (MIT), loaded only when the trophy scrolls into view |
-| `assets/Ajay-Kumar-Gannamaneni-CV.pdf`, `cv.html` | Downloadable CV; `cv.html` is the print source for the PDF |
+| `assets/vendor/three-r128.min.js` | Self-hosted three.js r128 (MIT). The award photo shows first; three.js and the WebP textures load only on mouse hover over the photo or the "View in 3D" button |
+| `assets/Ajay-Kumar-Gannamaneni-CV.pdf`, `cv.html` | Downloadable CV; `cv.html` is the print source for the PDF. Keep it single-column and print from Chrome (Save as PDF, A4) so ATS parsers get TrueType text in reading order; it fits one page |
+| `robots.txt`, `sitemap.xml`, `404.html` | Crawling rules, a sitemap listing only the main page, and the GitHub Pages not-found page (absolute links, no shared assets) |
 | `assets/depth.css`, `assets/depth.js` | 3D layer: hero parallax scene (pointer, or gyro on Android), extruded headings, flip-able holographic MVP card with an orbiting seal ring, tilt + glare on cards, 3D scroll reveals, pressable 3D keys |
 | `assets/anime/` | Pieces copied from the `UI/` kit: `core/` (tokens, base, `AnimeUI`), `fx/impact.*`, and components 01 eyecatch preloader, 04 command palette, 17 status window, 25 next-episode footer |
 
-To add a playground tab, create a module that calls `PG.register({ id, order, group, short, name, color, icon, init })`, then include it before `boot.js` in `index.html`.
+To add a playground tab, create a module that calls `PG.register({ id, order, group, short, name, color, icon, init })`, then add it to the `FILES` list in `assets/playground/lazy.js`, before `boot.js`.
 
 ## Professional view and Anime mode
 

@@ -53,7 +53,7 @@
     ] }
   ];
 
-  var detail = document.createElement('aside');
+  var detail = document.createElement('div');
   detail.className = 'ra-detail';
   detail.setAttribute('aria-live', 'polite');
   var grid = document.createElement('div');

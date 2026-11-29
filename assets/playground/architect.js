@@ -192,7 +192,7 @@
           h('div', { class: 'ar-box' }, h('h4', { text: 'Risks & mitigations' }), risks),
           h('div', { class: 'ar-box' }, h('h4', { text: 'What this buys you' }), plus, h('h4', { class: 'ar-lic-h', text: 'Licensing (indicative)' }), lic,
             h('p', { class: 'ar-note', text: 'Confirm against the current Microsoft licensing guide before committing.' }))),
-        h('details', { class: 'ar-adr-d' }, h('summary', null, h('span', { text: 'Architecture decision record' }), copyBtn), adrPre))));
+        h('details', { class: 'ar-adr-d' }, h('summary', null, h('span', { text: 'Architecture decision record' })), h('div', { class: 'ar-adr-tools' }, copyBtn), adrPre))));
 
     function syncInputs() {
       form.querySelectorAll('.ar-opt').forEach(function (b) { b.setAttribute('aria-checked', String(a[b.getAttribute('data-q')] === b.getAttribute('data-v'))); b.tabIndex = a[b.getAttribute('data-q')] === b.getAttribute('data-v') ? 0 : -1; });

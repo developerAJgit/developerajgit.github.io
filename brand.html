@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>Brand Kit · Ajay Kumar Gannamaneni</title>
   <meta name="description" content="UI brand kit for Ajay Kumar Gannamaneni: themes, colour, typography, effects, components, motion and usage rules.">
   <meta name="theme-color" content="#060a1c">
@@ -31,7 +32,7 @@
 
   <header class="nav" id="top">
     <div class="wrap nav-inner">
-      <a class="brand" href="index.html" aria-label="Back to portfolio"><span class="mark">AG</span><span class="brand-name">Brand Kit</span></a>
+      <a class="brand" href="index.html"><span class="mark">AG</span><span class="brand-name">Brand Kit</span><span class="bk-sr">, back to portfolio</span></a>
       <nav class="bk-toc" aria-label="Brand kit sections">
         <a href="#identity">Identity</a><a href="#color">Colour</a><a href="#type">Type</a><a href="#effects">Effects</a><a href="#components">Components</a><a href="#motion">Motion</a><a href="#rules">Rules</a><a href="#tokens">Tokens</a>
       </nav>
@@ -46,7 +47,7 @@
   <main id="main">
     <!-- COVER -->
     <section class="bk-cover wrap">
-      <span class="hero-kanji" aria-hidden="true" lang="ja">光道</span>
+      <span class="hero-kanji" aria-hidden="true" lang="ja" data-k="光道"></span>
       <p class="eyebrow"><span class="dot"></span> UI Brand Kit · v1.0 · November 2026</p>
       <h1 class="bk-title">The <span class="grad">Shinobi Architect</span> design system</h1>
       <p class="lede">An anime-inspired visual identity for Ajay Kumar Gannamaneni: night skies, glowing energy and frosted glass, built on the disciplined structure of an enterprise architect. Four themes share one set of tokens, so every component works in every theme.</p>
@@ -96,7 +97,7 @@
       <div class="bk-themes" id="bk-themes"></div>
       <h3 class="sub-h bk-mt">Contrast checks</h3>
       <p class="muted bk-note">Calculated live from each theme's tokens. AA requires 4.5:1 for body text and 3:1 for large text and UI.</p>
-      <div class="bk-contrast" id="bk-contrast"></div>
+      <div class="bk-contrast" id="bk-contrast" tabindex="0" role="region" aria-label="Contrast checks table"></div>
     </section>
 
     <!-- TYPE -->
@@ -142,7 +143,7 @@
       <div class="bk-grid-3">
         <div class="bk-fx">
           <div class="card bk-specimen"><span class="kicker">Frosted glass</span><b>Glass panel</b><span class="muted">Translucent surface, 16px blur, 150% saturation, inset top highlight.</span></div>
-          <pre class="bk-code"><code>background: linear-gradient(150deg, var(--surface-2), var(--surface));
+          <pre class="bk-code" tabindex="0"><code>background: linear-gradient(150deg, var(--surface-2), var(--surface));
 backdrop-filter: blur(16px) saturate(150%);
 border: 1px solid var(--line);
 box-shadow: inset 0 1px 0 rgb(255 255 255 / .07),
@@ -150,7 +151,7 @@ box-shadow: inset 0 1px 0 rgb(255 255 255 / .07),
         </div>
         <div class="bk-fx">
           <div class="card aura bk-specimen"><span class="kicker">Aura border</span><b>Rotating energy ring</b><span class="muted">A conic gradient masked to a 1.5px ring, animated with a registered <code>--ang</code> property.</span></div>
-          <pre class="bk-code"><code>.aura::after {
+          <pre class="bk-code" tabindex="0"><code>.aura::after {
   background: conic-gradient(from var(--ang), transparent 0 50%,
     var(--accent) 68%, var(--accent-2) 80%, var(--accent-3) 90%, transparent);
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -160,14 +161,14 @@ box-shadow: inset 0 1px 0 rgb(255 255 255 / .07),
         </div>
         <div class="bk-fx">
           <div class="card bk-specimen"><span class="kicker">Spotlight</span><b>Cursor light</b><span class="muted">A radial glow follows the pointer across every glass card, set through <code>--mx</code> and <code>--my</code>.</span></div>
-          <pre class="bk-code"><code>background:
+          <pre class="bk-code" tabindex="0"><code>background:
   radial-gradient(420px circle at var(--mx) var(--my),
     color-mix(in srgb, var(--accent) 14%, transparent), transparent 46%),
   linear-gradient(150deg, var(--surface-2), var(--surface));</code></pre>
         </div>
         <div class="bk-fx">
           <div class="bk-specimen bk-center"><a class="btn primary" href="#effects">Shine sweep</a></div>
-          <pre class="bk-code"><code>.btn.primary::after {
+          <pre class="bk-code" tabindex="0"><code>.btn.primary::after {
   background: linear-gradient(100deg, transparent, rgb(255 255 255 / .55), transparent);
   transform: skewX(-20deg); left: -60%;
 }
@@ -175,7 +176,7 @@ box-shadow: inset 0 1px 0 rgb(255 255 255 / .07),
         </div>
         <div class="bk-fx">
           <div class="bk-specimen bk-center"><span class="bk-glowtext grad">修行</span></div>
-          <pre class="bk-code"><code>.grad {
+          <pre class="bk-code" tabindex="0"><code>.grad {
   background: var(--grad);
   background-clip: text; color: transparent;
 }
@@ -183,7 +184,7 @@ filter: drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 38%, transparent))
         </div>
         <div class="bk-fx">
           <div class="bk-specimen bk-center"><div class="bk-speed"><span class="mark">AG</span></div></div>
-          <pre class="bk-code"><code>/* Manga speed lines behind hero objects */
+          <pre class="bk-code" tabindex="0"><code>/* Manga speed lines behind hero objects */
 background: repeating-conic-gradient(
   color-mix(in srgb, var(--accent) 22%, transparent) 0deg 1.2deg,
   transparent 1.2deg 9deg);
@@ -208,7 +209,7 @@ mask: radial-gradient(circle, transparent 34%, #000 36%, transparent 70%);</code
         </div>
         <div class="card">
           <span class="kicker">Chips, tags &amp; status</span>
-          <div class="bk-row"><span class="eyebrow bk-inline"><span class="dot"></span> Open to roles</span><span class="topic" aria-pressed="true">Selected</span><span class="topic">Topic</span></div>
+          <div class="bk-row"><span class="eyebrow bk-inline"><span class="dot"></span> Open to roles</span><button type="button" class="topic" aria-pressed="true">Selected</button><button type="button" class="topic" aria-pressed="false">Topic</button></div>
           <ul class="chips bk-mt-s"><li>Dataverse</li><li>Azure Functions</li><li>PCF</li></ul>
         </div>
         <div class="card" style="position:relative">
@@ -289,10 +290,10 @@ mask: radial-gradient(circle, transparent 34%, #000 36%, transparent 70%);</code
       <h3 class="sub-h bk-mt">Imagery</h3>
       <p class="muted bk-note">Square 1:1 covers in the cinematic night-sky style: deep blue and violet skies, glowing UI panels, gold highlights, and the original hooded hero facing the system he is building.</p>
       <div class="bk-covers">
-        <img src="assets/img/covers/outbox-pattern.jpg" alt="Article cover: The Dataverse Transactional Outbox Pattern" loading="lazy">
-        <img src="assets/img/covers/copilot-canvas.jpg" alt="Article cover: Copilot in Canvas Apps" loading="lazy">
-        <img src="assets/img/covers/summoning-portal.jpg" alt="Article cover: The Summoning Portal" loading="lazy">
-        <img src="assets/img/covers/bc-run-action.jpg" alt="Article cover: Summon the Run action" loading="lazy">
+        <img src="assets/img/covers/outbox-pattern.webp" alt="Article cover: The Dataverse Transactional Outbox Pattern" loading="lazy">
+        <img src="assets/img/covers/copilot-canvas.webp" alt="Article cover: Copilot in Canvas Apps" loading="lazy">
+        <img src="assets/img/covers/summoning-portal.webp" alt="Article cover: The Summoning Portal" loading="lazy">
+        <img src="assets/img/covers/bc-run-action.webp" alt="Article cover: Summon the Run action" loading="lazy">
       </div>
     </section>
 
@@ -302,7 +303,7 @@ mask: radial-gradient(circle, transparent 34%, #000 36%, transparent 70%);</code
       <p class="section-intro">The source of truth lives in <code>assets/styles.css</code>. Each theme sets the same variables, and components only read variables, never raw colours.</p>
       <div class="bk-tokens">
         <div class="bk-tok-bar"><span id="bk-tok-name">Midnight Chakra</span><button type="button" class="btn small-btn" id="bk-copy">Copy CSS</button></div>
-        <pre class="bk-code bk-tok" id="bk-tok"></pre>
+        <pre class="bk-code bk-tok" id="bk-tok" tabindex="0"></pre>
       </div>
     </section>
   </main>

@@ -139,6 +139,10 @@ html[data-motion="reduce"] .reveal { transform: none; }
 .trophy3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .mvp-photo.has-3d img { opacity: 0; }
 .mvp-photo:not(.has-3d) .trophy3d, .mvp-photo:not(.has-3d) .trophy-hint { display: none; }
+.trophy-load { position: absolute; right: 12px; top: 12px; z-index: 2; font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; padding: 8px 11px; border-radius: 99px; background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .35); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.trophy-load:hover, .trophy-load:focus-visible { background: rgba(0, 0, 0, .65); border-color: #fff; }
+.trophy-load:disabled { cursor: progress; opacity: .85; }
+.mvp-photo.has-3d .trophy-load, .mvp-photo.no-3d .trophy-load { display: none; }
 .trophy-hint { position: absolute; right: 12px; top: 12px; z-index: 2; font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; padding: 6px 9px; border-radius: 99px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .25); pointer-events: none; }
 .mvp-flip .mvp-photo.has-3d img { translate: none; }
 .mvp-back { gap: 10px; }

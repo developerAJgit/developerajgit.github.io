@@ -143,7 +143,7 @@
     JUTSU.forEach(function (j) {
       var c = h('article', 'jutsu-card'); c.setAttribute('data-jutsu', j.id);
       var t = h('h4', '', j.name);
-      var r = h('button', 'recipe'); r.type = 'button'; r.setAttribute('aria-label', 'Perform ' + j.name + ': ' + j.seq.join(', '));
+      var r = h('button', 'recipe'); r.type = 'button'; r.appendChild(h('span', 'a-sr-only', 'Perform ' + j.name + ': '));
       j.seq.forEach(function (n) { r.appendChild(h('i', '', n)); });
       r.addEventListener('click', function () { perform(j); });
       c.appendChild(t); c.appendChild(h('p', '', j.desc + ' · ' + j.cost + ' chakra')); c.appendChild(r);

@@ -1,4 +1,4 @@
-/* 3D MVP trophy · WebGL (three.js r128, self-hosted in assets/vendor, lazy-loaded)
+/* 3D MVP trophy · WebGL (three.js r128, self-hosted in assets/vendor, loaded on hover or tap)
    A modelled take on the award: dark glass prism with a blue light edge,
    silver MVP diamond, "Most Valuable Professional" etching, and the two
    stacked year discs. Drag to spin; it idles with a slow turn.
@@ -7,37 +7,41 @@
   'use strict';
   var host = document.querySelector('[data-trophy]');
   if (!host) return;
-  // three.js (~600 KB, self-hosted) loads only when the trophy is about to scroll into view
-  var started = false;
+  // The photo shows first. three.js (~600 KB, self-hosted) and the textures load only when a
+  // visitor shows interest: hovering the photo with a mouse, or pressing "View in 3D".
+  var photo = host.closest('.mvp-photo');
+  var btn = photo && photo.querySelector('[data-trophy-load]');
+  var started = false, focusAfter = false;
+  function fail() { if (photo) photo.classList.add('no-3d'); }
   function load() {
     if (started) return; started = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Loading 3D…'; }
     if (window.THREE) { init(); return; }
     var s = document.createElement('script');
     s.src = 'assets/vendor/three-r128.min.js'; s.async = true;
-    s.onload = init;
+    s.onload = init; s.onerror = fail;
     document.head.appendChild(s);
   }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '300px' });
-    io.observe(host.closest('.mvp-photo') || host); // host itself is display:none until 3D is ready
-  } else load();
+  if (btn) btn.addEventListener('click', function () { focusAfter = document.activeElement === btn; load(); });
+  if (photo) photo.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') load(); });
 
   function init() {
-  if (!window.THREE) return;
+  if (!window.THREE) { fail(); return; }
   var T = window.THREE;
   var root = document.documentElement;
   var RM = function () { return (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || root.getAttribute('data-motion') === 'reduce'; };
 
   var renderer;
   try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); }
-  catch (e) { return; }
+  catch (e) { fail(); return; }
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
-  host.closest('.mvp-photo').classList.add('has-3d');
+  photo.classList.add('has-3d');
+  if (focusAfter) host.focus({ preventScroll: true });
 
   var scene = new T.Scene();
   var camera = new T.PerspectiveCamera(30, 1, .1, 100);
@@ -89,7 +93,7 @@
   trophy.add(crystal);
   var crystalEdges = new T.LineSegments(new T.EdgesGeometry(blockGeo), new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 }));
   trophy.add(crystalEdges);
-  var etch = new T.Mesh(new T.PlaneGeometry(1.21, 1.07), new T.MeshBasicMaterial({ map: photoTex('assets/img/trophy/etch.png'), transparent: true, depthWrite: false, opacity: .95 }));
+  var etch = new T.Mesh(new T.PlaneGeometry(1.21, 1.07), new T.MeshBasicMaterial({ map: photoTex('assets/img/trophy/etch.webp'), transparent: true, depthWrite: false, opacity: .95 }));
   etch.position.set(.105, 2.925, .203); etch.renderOrder = 3; trophy.add(etch);
 
   // Dark glass triangle in front, blue light along its edges
@@ -106,7 +110,7 @@
   rightStrip.position.set((.875 + .725) / 2 + .015, 2.95 / 2, .32); rightStrip.rotation.z = Math.atan2(.15, 2.95); trophy.add(rightStrip);
   var bottomStrip = new T.Mesh(new T.BoxGeometry(1.66, .04, .25), blueMat);
   bottomStrip.position.set(.05, .04, .32); bottomStrip.rotation.z = Math.atan2(-.075, 1.65); trophy.add(bottomStrip);
-  var mvp = new T.Mesh(new T.PlaneGeometry(.76, 1.18), new T.MeshBasicMaterial({ map: photoTex('assets/img/trophy/mvp.png'), transparent: true }));
+  var mvp = new T.Mesh(new T.PlaneGeometry(.76, 1.18), new T.MeshBasicMaterial({ map: photoTex('assets/img/trophy/mvp.webp'), transparent: true }));
   mvp.position.set(.38, .95, .455); mvp.renderOrder = 3; trophy.add(mvp);
 
   // Year discs on a clear ring, with the slim glass rod

@@ -100,3 +100,7 @@
   .bk-grid-3, .bk-type, .bk-essence { grid-template-columns: 1fr; }
   .bk-swatches { grid-template-columns: 1fr 1fr; }
 }
+
+/* Accessibility helpers */
+.bk-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-kanji[data-k]::before { content: attr(data-k); }

@@ -47,7 +47,7 @@
     "@type": "Person",
     "name": "Ajay Kumar Gannamaneni",
     "url": "https://developerajgit.github.io/",
-    "image": "https://developerajgit.github.io/assets/img/mvp-award.jpg",
+    "image": "https://developerajgit.github.io/assets/img/mvp-award.webp",
     "jobTitle": "Power Platform Architect",
     "worksFor": { "@type": "Organization", "name": "Synapx" },
     "award": ["Microsoft MVP, Power Apps (2025–2026, 2026–2027)", "Power Platform Community Spotlight honoree, December 2025"],
@@ -64,7 +64,7 @@
 
   <header class="nav" id="top">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="Home"><span class="mark plate">AG</span><span class="brand-name">Ajay Kumar Gannamaneni</span></a>
+      <a class="brand" href="#top"><span class="mark plate">AG</span><span class="brand-name">Ajay Kumar Gannamaneni</span><span class="a-sr-only">, back to top</span></a>
       <nav class="links" id="links" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#work">Work</a>
@@ -77,9 +77,9 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn scroll-btn" type="button" data-cmdk-open="#cmdk" aria-haspopup="dialog" aria-label="Open the command menu" title="Command menu">
+        <button class="icon-btn scroll-btn" type="button" data-cmdk-open="#cmdk" aria-haspopup="dialog" aria-label="Jump to a section" title="Command menu (Ctrl K)">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6"/><path d="M6 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2 2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M11 9h5M11 13h5"/></svg>
-          <span>Jump to</span><kbd data-cmdk-kbd>Ctrl K</kbd>
+          <span>Jump to</span><kbd data-cmdk-kbd aria-hidden="true">Ctrl K</kbd>
         </button>
         <button class="icon-btn mode-btn" id="mode" type="button" role="switch" aria-checked="false" aria-label="Anime mode" title="Anime mode: the fun version of this site, with games and effects (or type “anime”)">
           <span class="mode-label" aria-hidden="true">Anime</span>
@@ -116,9 +116,10 @@
         <div class="mvp-flip">
         <aside class="mvp-card aura" aria-label="Microsoft MVP award">
           <div class="mvp-photo">
-            <img src="assets/img/mvp-award.jpg" alt="Ajay's Microsoft MVP award trophy with the 2025 and 2026–2027 discs" width="600" height="900">
+            <img src="assets/img/mvp-award.webp" alt="Ajay's Microsoft MVP award trophy with the 2025 and 2026–2027 discs" width="600" height="900">
             <div class="trophy3d" data-trophy tabindex="0" role="img" aria-label="3D model of the Microsoft MVP award with the 2025 and 2026–2027 year discs. Drag or use the arrow keys to rotate."></div>
             <span class="trophy-hint" aria-hidden="true">Drag to spin</span>
+            <button type="button" class="trophy-load" data-trophy-load>View in 3D</button>
             <span class="mvp-badge">Microsoft MVP · Power Apps</span>
           </div>
           <span class="glare3d" aria-hidden="true"></span><span class="foil3d" aria-hidden="true"></span>
@@ -131,7 +132,7 @@
           </div>
         </aside>
         <aside class="mvp-back" aria-label="Award details" aria-hidden="true" inert>
-          <img class="mvp-back-photo" src="assets/img/mvp-award.jpg" alt="Photo of Ajay's actual MVP award" width="600" height="900" loading="lazy">
+          <img class="mvp-back-photo" src="assets/img/mvp-award.webp" alt="Photo of Ajay's actual MVP award" width="600" height="900" loading="lazy">
           <p class="mvp-back-k">Honours</p>
           <h3>Microsoft MVP<br><span>Power Apps</span></h3>
           <ul>
@@ -180,7 +181,7 @@
           <p>Outside client work I write, run a user group, speak at meetups and answer questions on the community forums. Technology does more good when it's shared.</p>
           <blockquote class="nindo-quote"><p>“Low-code isn't a shortcut. It's a discipline. Plan the platform, train the team, and never give up on the hard requirement.”</p><cite>How I work</cite></blockquote>
         </div>
-        <aside class="card focus">
+        <div class="card focus">
           <h3>Where I focus</h3>
           <ul class="ticks">
             <li>Solution and enterprise architecture on Power Platform and Azure</li>
@@ -553,7 +554,7 @@
     <section class="section wrap contact" id="contact">
       <div class="section-head">
         <span class="num">09</span>
-        <h2>Let's build something</h2>
+        <h2>Contact</h2>
       </div>
       <p class="lede small">Hiring for a Solutions Architect, Enterprise Architect or senior Power Platform role? I'm also open to speaking invitations, community collaborations and mentoring. LinkedIn or email is the quickest way to reach me.</p>
       <div class="contact-links">
@@ -694,18 +695,7 @@
   <script src="assets/main.js"></script>
   <script src="assets/architecture.js"></script>
   <script src="assets/fx.js"></script>
-  <script src="assets/powerfx.js"></script>
-  <script src="assets/playground/core.js"></script>
-  <script src="assets/playground/architect.js"></script>
-  <script src="assets/playground/flow.js"></script>
-  <script src="assets/playground/canvas.js"></script>
-  <script src="assets/playground/codeapps.js"></script>
-  <script src="assets/playground/agent.js"></script>
-  <script src="assets/playground/sharepoint.js"></script>
-  <script src="assets/playground/dataverse.js"></script>
-  <script src="assets/playground/apis.js"></script>
-  <script src="assets/playground/alm.js"></script>
-  <script src="assets/playground/boot.js"></script>
+  <script src="assets/playground/lazy.js"></script>
   <script src="assets/anime/fx/impact.js"></script>
   <script src="assets/anime/components/04-command-palette/script.js"></script>
   <script src="assets/anime/components/25-next-episode-footer/script.js"></script>
